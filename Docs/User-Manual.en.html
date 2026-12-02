@@ -1,0 +1,3613 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="#08111f" name="theme-color"/>
+<meta content="Complete user manual for the OD.MyLocalAgent 2.6.6 Windows application." name="description"/>
+<title>User Manual 2.6.6 · OD.MyLocalAgent</title>
+<style>
+        :root {
+            color-scheme: dark;
+            --bg: #08111f;
+            --bg-deep: #050b14;
+            --surface: #0e1a2b;
+            --surface-2: #132238;
+            --surface-3: #192c45;
+            --border: #263b58;
+            --border-strong: #365270;
+            --text: #edf6ff;
+            --muted: #9fb3c8;
+            --muted-2: #748ba3;
+            --primary: #52d7e8;
+            --primary-strong: #8cebf5;
+            --secondary: #a890ff;
+            --success: #55d99a;
+            --warning: #ffc86b;
+            --danger: #ff7887;
+            --code: #07101c;
+            --shadow: 0 22px 70px rgba(0, 0, 0, 0.28);
+            --sidebar: 300px;
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 28px;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            background:
+                radial-gradient(circle at 74% -8%, rgba(82, 215, 232, 0.12), transparent 31rem),
+                radial-gradient(circle at 18% 24%, rgba(168, 144, 255, 0.08), transparent 26rem),
+                var(--bg);
+            color: var(--text);
+            font-family: Inter, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            text-rendering: optimizeLegibility;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        a {
+            color: var(--primary-strong);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        a:hover {
+            color: #c9f8fc;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            color: inherit;
+        }
+
+        ::selection {
+            background: rgba(82, 215, 232, 0.28);
+            color: #fff;
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(82, 215, 232, 0.72);
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 1000;
+            top: 12px;
+            left: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #041017;
+            font-weight: 800;
+            transform: translateY(-160%);
+            transition: transform 160ms ease;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .reading-progress {
+            position: fixed;
+            z-index: 900;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .reading-progress > span {
+            display: block;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            box-shadow: 0 0 18px rgba(82, 215, 232, 0.7);
+        }
+
+        .sidebar {
+            position: fixed;
+            z-index: 500;
+            inset: 0 auto 0 0;
+            width: var(--sidebar);
+            overflow-y: auto;
+            border-right: 1px solid var(--border);
+            background: rgba(6, 14, 25, 0.96);
+            box-shadow: 12px 0 42px rgba(0, 0, 0, 0.18);
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-strong) transparent;
+        }
+
+        .sidebar-inner {
+            min-height: 100%;
+            padding: 26px 20px 32px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border: 1px solid rgba(82, 215, 232, 0.38);
+            border-radius: 14px;
+            background:
+                linear-gradient(145deg, rgba(82, 215, 232, 0.24), rgba(168, 144, 255, 0.14)),
+                var(--surface);
+            box-shadow: 0 8px 28px rgba(82, 215, 232, 0.12);
+            color: var(--primary-strong);
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+        }
+
+        .brand-copy {
+            min-width: 0;
+        }
+
+        .brand-copy strong,
+        .brand-copy span {
+            display: block;
+        }
+
+        .brand-copy strong {
+            font-size: 15px;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-copy span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .language-switch {
+            display: flex;
+            gap: 7px;
+            margin: 0 0 20px 57px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .language-switch span,
+        .language-switch a {
+            padding: 3px 8px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            text-decoration: none;
+        }
+
+        .language-switch span {
+            border-color: rgba(82, 215, 232, 0.35);
+            background: rgba(82, 215, 232, 0.08);
+            color: var(--primary-strong);
+        }
+
+        .language-switch a {
+            color: var(--muted);
+        }
+
+        .search-wrap {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .search-input {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 42px 10px 13px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .search-input::placeholder {
+            color: var(--muted-2);
+        }
+
+        .search-shortcut {
+            position: absolute;
+            right: 10px;
+            bottom: 9px;
+            min-width: 25px;
+            padding: 2px 6px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .search-results {
+            position: absolute;
+            z-index: 20;
+            top: calc(100% + 8px);
+            right: 0;
+            left: 0;
+            overflow: hidden;
+            max-height: 320px;
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            background: #0a1525;
+            box-shadow: var(--shadow);
+        }
+
+        .search-results[hidden] {
+            display: none;
+        }
+
+        .search-result,
+        .search-empty {
+            display: block;
+            width: 100%;
+            padding: 11px 12px;
+            border: 0;
+            border-bottom: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            text-align: left;
+            text-decoration: none;
+        }
+
+        .search-result:hover,
+        .search-result:focus-visible {
+            background: var(--surface-2);
+        }
+
+        .search-result strong,
+        .search-result span {
+            display: block;
+        }
+
+        .search-result strong {
+            font-size: 13px;
+        }
+
+        .search-result span {
+            overflow: hidden;
+            color: var(--muted);
+            font-size: 11px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .search-empty {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .nav-group + .nav-group {
+            margin-top: 20px;
+        }
+
+        .nav-heading {
+            margin: 0 0 7px 10px;
+            color: var(--muted-2);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .nav-list {
+            display: grid;
+            gap: 3px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 38px;
+            padding: 7px 10px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+            transition: 140ms ease;
+        }
+
+        .nav-list a::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 99px;
+            background: var(--border-strong);
+            content: "";
+            transition: 140ms ease;
+        }
+
+        .nav-list a:hover {
+            background: rgba(255, 255, 255, 0.035);
+            color: var(--text);
+        }
+
+        .nav-list a.active {
+            border-color: rgba(82, 215, 232, 0.22);
+            background: rgba(82, 215, 232, 0.09);
+            color: var(--primary-strong);
+        }
+
+        .nav-list a.active::before {
+            background: var(--primary);
+            box-shadow: 0 0 10px rgba(82, 215, 232, 0.68);
+        }
+
+        .sidebar-foot {
+            margin-top: 24px;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.025);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .sidebar-foot strong {
+            color: var(--text);
+        }
+
+        .mobile-bar,
+        .menu-overlay {
+            display: none;
+        }
+
+        .content {
+            margin-left: var(--sidebar);
+        }
+
+        .content-inner {
+            width: min(1160px, calc(100% - 64px));
+            margin: 0 auto;
+            padding: 48px 0 86px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 480px;
+            padding: clamp(34px, 6vw, 78px);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            background:
+                linear-gradient(135deg, rgba(82, 215, 232, 0.11), transparent 46%),
+                linear-gradient(315deg, rgba(168, 144, 255, 0.12), transparent 44%),
+                var(--surface);
+            box-shadow: var(--shadow);
+        }
+
+        .hero::before,
+        .hero::after {
+            position: absolute;
+            border: 1px solid rgba(82, 215, 232, 0.12);
+            border-radius: 999px;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero::before {
+            top: -180px;
+            right: -110px;
+            width: 430px;
+            height: 430px;
+        }
+
+        .hero::after {
+            right: 110px;
+            bottom: -240px;
+            width: 520px;
+            height: 520px;
+            border-color: rgba(168, 144, 255, 0.1);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 20px;
+            padding: 7px 11px;
+            border: 1px solid rgba(82, 215, 232, 0.28);
+            border-radius: 999px;
+            background: rgba(82, 215, 232, 0.07);
+            color: var(--primary-strong);
+            font-size: 12px;
+            font-weight: 850;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 99px;
+            background: var(--success);
+            box-shadow: 0 0 12px rgba(85, 217, 154, 0.65);
+            content: "";
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin-top: 0;
+            color: var(--text);
+            line-height: 1.18;
+            letter-spacing: -0.035em;
+        }
+
+        h1 {
+            max-width: 760px;
+            margin-bottom: 22px;
+            font-size: clamp(44px, 7vw, 84px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-strong), #b7a8ff 64%, #ffd590);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-lead {
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+            margin: 0;
+            color: #bfd0e0;
+            font-size: clamp(18px, 2.2vw, 23px);
+            line-height: 1.55;
+        }
+
+        .hero-actions {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 10px 16px;
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            background: var(--surface-2);
+            color: var(--text);
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .button.primary {
+            border-color: transparent;
+            background: linear-gradient(135deg, var(--primary), #7eebf4);
+            color: #041117;
+        }
+
+        .hero-meta {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 38px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(5, 12, 22, 0.45);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .chip::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 99px;
+            background: var(--secondary);
+            content: "";
+        }
+
+        section {
+            margin-top: 92px;
+        }
+
+        .section-kicker {
+            margin-bottom: 9px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            max-width: 860px;
+            margin-bottom: 18px;
+            font-size: clamp(31px, 4vw, 48px);
+        }
+
+        h3 {
+            margin-bottom: 12px;
+            font-size: 23px;
+        }
+
+        h4 {
+            margin-bottom: 8px;
+            font-size: 17px;
+            letter-spacing: -0.015em;
+        }
+
+        .section-intro {
+            max-width: 880px;
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .grid.two {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid.three {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .card {
+            padding: 23px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.025), transparent), var(--surface);
+            box-shadow: 0 16px 46px rgba(0, 0, 0, 0.12);
+        }
+
+        .card p:last-child,
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-index {
+            display: inline-grid;
+            width: 34px;
+            height: 34px;
+            margin-bottom: 17px;
+            place-items: center;
+            border: 1px solid rgba(82, 215, 232, 0.3);
+            border-radius: 11px;
+            background: rgba(82, 215, 232, 0.08);
+            color: var(--primary-strong);
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .steps {
+            display: grid;
+            gap: 15px;
+            margin: 28px 0;
+            padding: 0;
+            counter-reset: step;
+            list-style: none;
+        }
+
+        .steps > li {
+            position: relative;
+            min-height: 72px;
+            padding: 20px 22px 20px 76px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: rgba(14, 26, 43, 0.88);
+            counter-increment: step;
+        }
+
+        .steps.start-8 {
+            counter-reset: step 7;
+        }
+
+        .steps.start-4 {
+            counter-reset: step 3;
+        }
+
+        .steps > li::before {
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border: 1px solid rgba(82, 215, 232, 0.35);
+            border-radius: 12px;
+            background: rgba(82, 215, 232, 0.08);
+            color: var(--primary-strong);
+            content: counter(step, decimal-leading-zero);
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .steps strong {
+            color: #fff;
+        }
+
+        .steps p {
+            margin: 5px 0 0;
+            color: var(--muted);
+        }
+
+        .callout {
+            position: relative;
+            margin: 22px 0;
+            padding: 18px 20px 18px 52px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 14px;
+            background: rgba(82, 215, 232, 0.055);
+        }
+
+        .callout::before {
+            position: absolute;
+            top: 17px;
+            left: 18px;
+            color: var(--primary);
+            content: "i";
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-style: italic;
+            font-weight: 800;
+        }
+
+        .callout.warning {
+            border-left-color: var(--warning);
+            background: rgba(255, 200, 107, 0.055);
+        }
+
+        .callout.warning::before {
+            color: var(--warning);
+            content: "!";
+            font-family: inherit;
+            font-style: normal;
+        }
+
+        .callout.danger {
+            border-left-color: var(--danger);
+            background: rgba(255, 120, 135, 0.055);
+        }
+
+        .callout.danger::before {
+            color: var(--danger);
+            content: "!";
+            font-family: inherit;
+            font-style: normal;
+        }
+
+        .callout.success {
+            border-left-color: var(--success);
+            background: rgba(85, 217, 154, 0.055);
+        }
+
+        .callout.success::before {
+            color: var(--success);
+            content: "✓";
+            font-family: inherit;
+            font-style: normal;
+        }
+
+        kbd,
+        .ui-label {
+            display: inline-block;
+            padding: 2px 7px;
+            border: 1px solid var(--border-strong);
+            border-bottom-width: 2px;
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: #e9f8ff;
+            font-family: inherit;
+            font-size: 0.88em;
+            font-weight: 750;
+            line-height: 1.35;
+            white-space: nowrap;
+        }
+
+        code {
+            padding: 2px 6px;
+            border: 1px solid rgba(82, 215, 232, 0.12);
+            border-radius: 5px;
+            background: rgba(4, 12, 21, 0.74);
+            color: #b9f4fa;
+            font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        pre {
+            overflow: auto;
+            margin: 0;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: var(--code);
+            color: #c9d9e8;
+            font: 13px/1.65 "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+            tab-size: 2;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-strong) transparent;
+        }
+
+        pre code {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+        }
+
+        .copy-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 6px 9px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(19, 34, 56, 0.96);
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .copy-button:hover {
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 22px 0;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(14, 26, 43, 0.74);
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 13px 15px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--surface-2);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        tr:last-child td {
+            border-bottom: 0;
+        }
+
+        tbody tr:hover {
+            background: rgba(82, 215, 232, 0.035);
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 8px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status::before {
+            width: 6px;
+            height: 6px;
+            border-radius: 99px;
+            background: currentColor;
+            content: "";
+        }
+
+        .status.good {
+            color: var(--success);
+        }
+
+        .status.warn {
+            color: var(--warning);
+        }
+
+        .status.bad {
+            color: var(--danger);
+        }
+
+        .check-list {
+            display: grid;
+            gap: 10px;
+            margin: 18px 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 29px;
+        }
+
+        .check-list li::before {
+            position: absolute;
+            top: 1px;
+            left: 0;
+            display: grid;
+            width: 20px;
+            height: 20px;
+            place-items: center;
+            border: 1px solid rgba(85, 217, 154, 0.36);
+            border-radius: 7px;
+            background: rgba(85, 217, 154, 0.07);
+            color: var(--success);
+            content: "✓";
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        details {
+            margin: 12px 0;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(14, 26, 43, 0.72);
+        }
+
+        summary {
+            position: relative;
+            padding: 16px 48px 16px 18px;
+            color: var(--text);
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            position: absolute;
+            right: 18px;
+            color: var(--primary);
+            content: "+";
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        .details-body {
+            padding: 0 18px 18px;
+            color: var(--muted);
+        }
+
+        .details-body > :first-child {
+            margin-top: 0;
+        }
+
+        .page-map {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .page-item {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--surface);
+        }
+
+        .page-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--primary-strong);
+        }
+
+        .page-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 96px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            z-index: 200;
+            right: 22px;
+            bottom: 22px;
+            display: grid;
+            width: 45px;
+            height: 45px;
+            place-items: center;
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            background: rgba(14, 26, 43, 0.94);
+            color: var(--primary-strong);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+            font-size: 20px;
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: 160ms ease;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .sr-only {
+            position: absolute;
+            overflow: hidden;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            border: 0;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 1100px) {
+            .grid.three {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 0;
+            }
+        }
+
+        @media (max-width: 860px) {
+            html {
+                scroll-padding-top: 80px;
+            }
+
+            .sidebar {
+                width: min(86vw, 320px);
+                transform: translateX(-105%);
+                transition: transform 190ms ease;
+            }
+
+            body.menu-open .sidebar {
+                transform: translateX(0);
+            }
+
+            .menu-overlay {
+                position: fixed;
+                z-index: 450;
+                inset: 0;
+                background: rgba(1, 6, 12, 0.72);
+                backdrop-filter: blur(3px);
+            }
+
+            body.menu-open .menu-overlay {
+                display: block;
+            }
+
+            .mobile-bar {
+                position: sticky;
+                z-index: 350;
+                top: 0;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-height: 62px;
+                padding: 10px 18px;
+                border-bottom: 1px solid var(--border);
+                background: rgba(6, 14, 25, 0.93);
+                backdrop-filter: blur(14px);
+            }
+
+            .mobile-bar strong {
+                font-size: 14px;
+            }
+
+            .menu-button {
+                display: grid;
+                width: 41px;
+                height: 41px;
+                place-items: center;
+                border: 1px solid var(--border);
+                border-radius: 11px;
+                background: var(--surface);
+                cursor: pointer;
+            }
+
+            .content {
+                margin-left: 0;
+            }
+
+            .content-inner {
+                width: min(100% - 32px, 760px);
+                padding-top: 22px;
+            }
+
+            .grid.two,
+            .page-map {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                margin-top: 72px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero {
+                padding: 30px 22px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .hero-actions {
+                display: grid;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .steps > li {
+                padding: 68px 17px 18px;
+            }
+
+            .steps > li::before {
+                top: 16px;
+                left: 17px;
+            }
+
+            .card {
+                padding: 19px;
+            }
+
+            th,
+            td {
+                padding: 11px 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+
+        @media print {
+            :root {
+                --bg: #fff;
+                --surface: #fff;
+                --surface-2: #f2f5f7;
+                --border: #ccd4dc;
+                --text: #111827;
+                --muted: #3f4c5a;
+                --code: #f4f6f8;
+            }
+
+            body {
+                background: #fff;
+                color: #111827;
+            }
+
+            .sidebar,
+            .mobile-bar,
+            .reading-progress,
+            .back-to-top,
+            .copy-button,
+            .hero-actions {
+                display: none !important;
+            }
+
+            .content {
+                margin: 0;
+            }
+
+            .content-inner {
+                width: 100%;
+                padding: 0;
+            }
+
+            .hero,
+            .card,
+            .steps > li,
+            details {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            section {
+                margin-top: 48px;
+            }
+
+            details > .details-body {
+                display: block !important;
+            }
+
+            a {
+                color: inherit;
+            }
+        }
+    
+        /* Detailed manual navigation */
+        .nav-list.subnav { gap: 1px; margin: 3px 0 7px 12px; padding-left: 10px; border-left: 1px solid var(--border); }
+        .nav-list.subnav a { min-height: 30px; padding: 4px 8px; font-size: 11.5px; font-weight: 600; }
+        .nav-list.subnav a::before { width: 4px; height: 4px; }
+        .tool-reference-block { margin-top: 26px; }
+        .tool-reference-block > h3:first-child { color: var(--primary-strong); }
+        h3[id], h4[id], article[id] { scroll-margin-top: 24px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Skip to content</a>
+<div aria-hidden="true" class="reading-progress"><span id="reading-progress"></span></div>
+<div class="mobile-bar">OD.MyLocalAgent · Manual<button aria-controls="manual-nav" aria-expanded="false" aria-label="Open menu" class="menu-button" id="menu-button" type="button">☰</button></div>
+<button aria-label="Fermer le menu" class="menu-overlay" id="menu-overlay" type="button"></button>
+<aside aria-label="Navigation du manuel" class="sidebar" id="manual-nav">
+<div class="sidebar-inner">
+<a class="brand" href="#accueil">
+<span aria-hidden="true" class="brand-mark">OD</span>
+<span class="brand-copy">
+<strong>OD.MyLocalAgent</strong>
+<span>User manual</span>
+</span>
+</a>
+<div aria-label="Language" class="language-switch"><a href="User-Manual.html" id="language-fr-link" lang="fr">FR</a><span aria-current="page">EN</span></div>
+<div class="search-wrap">
+<label for="manual-search">Search</label>
+<input aria-controls="search-results" aria-label="Search the manual" autocomplete="off" class="search-input" id="manual-search" placeholder="Search the manual…" type="search"/>
+<span aria-hidden="true" class="search-shortcut">/</span>
+<div class="search-results" hidden="" id="search-results" role="listbox"></div>
+</div>
+<nav>
+<div class="nav-group"><p class="nav-heading">Conversation</p><ul class="nav-list"><li><a href="#scenario-direct-chat">Direct Chat</a></li></ul></div>
+<div class="nav-group"><p class="nav-heading">Application and operations</p><ul class="nav-list"><li><a href="#navigation">Application pages</a></li><li><a href="#garde-fous-ia">Trust filter</a></li><li><a href="#securite">Safety and security</a></li><li><a href="#rapports-journaux">Reports and logs</a></li><li><a href="#diagnostics">Diagnostics and incidents</a></li><li><a href="#depannage">Troubleshooting</a></li><li><a href="#reference">Locations and CLI</a></li></ul></div><div class="nav-group"><p class="nav-heading">Tools and data</p><ul class="nav-list"><li><a href="#tools-reference">Tool catalog</a><ul class="nav-list subnav"><li><a href="#tool-map">Groups and aliases</a></li><li><a href="#document-conversions">Document conversions</a></li><li><a href="#tools-sqlite">SQLite</a></li></ul></li><li><a href="#placeholders">Placeholders and outputs</a><ul class="nav-list subnav"><li><a href="#agent-prompt-placeholders">Prompt-only tasks</a></li><li><a href="#model-placeholders">Model information</a></li><li><a href="#workflow-placeholders">Workflow outputs</a></li></ul></li><li><a href="#workflow-reference">Workflow reference</a><ul class="nav-list subnav"><li><a href="#workflow-error-policies">Error policies</a></li><li><a href="#workflow-arguments">Arguments and examples</a></li><li><a href="#workflow-foreach">Repeat each item</a></li><li><a href="#filesystem-rename-extension">Files and extensions</a></li><li><a href="#ai-extraction-classification">Extraction and classification</a></li></ul></li></ul></div><div class="nav-group"><p class="nav-heading">Automation</p><ul class="nav-list"><li><a href="#taches-workflows">Tasks and workflows</a><ul class="nav-list subnav"><li><a href="#prompt-only-mode">Prompt only</a></li><li><a href="#workflow-mode">Workflow</a></li><li><a href="#generation-settings">Generation settings</a></li><li><a href="#workflow-helper">AI Workflow Helper</a></li><li><a href="#workflow-tool-catalog">Tool catalog</a></li><li><a href="#workflow-prompt-editor">Prompt editor</a></li></ul></li><li><a href="#task-reference">Task structure</a><ul class="nav-list subnav"><li><a href="#task-shape">JSON format</a></li><li><a href="#task-rules">Important rules</a></li><li><a href="#authorized-locations">Authorized locations</a></li></ul></li><li><a href="#planification">Scheduling and cron</a></li></ul></div><div class="nav-group"><p class="nav-heading">Connect and explore</p><ul class="nav-list"><li><a href="#scenario-google">Google</a></li><li><a href="#gmail-decision-reader">Gmail decision reader</a></li><li><a href="#scenario-dropbox">Dropbox</a></li><li><a href="#scenario-web-search">Web Search</a></li><li><a href="#scenario-openai">OpenAI-compatible</a></li><li><a href="#scenario-playground">AI playground</a></li><li><a href="#scenario-outil">Test a tool</a></li></ul></div><div class="nav-group"><p class="nav-heading">Getting started</p><ul class="nav-list"><li><a href="#accueil">Overview</a></li><li><a href="#vue-rapide">Recommended path</a></li><li><a href="#installation">Installation</a></li><li><a href="#premier-demarrage">First start</a></li><li><a href="#scenario-ollama">Configure Ollama</a></li><li><a href="#scenario-tache-locale">Create a first task</a></li><li><a href="#scenario-prompt-run">Test, then run</a></li></ul></div></nav>
+<div class="sidebar-foot"><strong>Tip</strong> UI labels are kept in English throughout this manual, for example <span class="ui-label">Run now</span>.</div>
+</div>
+</aside>
+<main class="content" id="contenu">
+<div class="content-inner">
+<section class="hero" data-title="Overview" id="accueil">
+<span class="eyebrow">Local-first · Windows · Ollama</span>
+<h1>Your local agent,<br/><span class="gradient-text">from intent to execution.</span></h1>
+<p class="hero-lead">
+                    This manual explains how to configure OD.MyLocalAgent, create scheduled tasks,
+                    use tools safely, and understand reports. The most common workflows are covered
+                    through practical, step-by-step scenarios.
+                </p>
+<div class="hero-actions">
+<a class="button primary" href="#premier-demarrage">Start configuration</a>
+<a class="button" href="#scenario-tache-locale">Create your first task</a>
+</div>
+<div aria-label="Key capabilities" class="hero-meta">
+<span class="chip">Local AI by default</span>
+<span class="chip">Windows scheduling</span>
+<span class="chip">Deterministic workflows</span>
+<span class="chip">Built-in safety gates</span>
+</div>
+</section>
+<section data-title="Recommended path" id="vue-rapide">
+<p class="section-kicker">Three stages</p>
+<h2>The recommended path</h2>
+<p class="section-intro">
+                    First validate the AI provider, then create a local task that needs no external
+                    account. Add cloud connectors only after the local execution path works.
+                </p>
+<div class="grid three">
+<article class="card">
+<span class="card-index">01</span>
+<h3>Configure</h3>
+<p class="muted">Check Ollama, select an installed model, and define the allowed filesystem root.</p>
+</article>
+<article class="card">
+<span class="card-index">02</span>
+<h3>Validate locally</h3>
+<p class="muted">Create a task that uses only File system, run it manually, and inspect its report.</p>
+</article>
+<article class="card">
+<span class="card-index">03</span>
+<h3>Automate</h3>
+<p class="muted">Add Gmail, Calendar, Dropbox, or HTTP, then enable only the permissions the workflow requires.</p>
+</article>
+</div>
+</section>
+<section data-title="Installation and prerequisites" id="installation">
+<p class="section-kicker">Getting started</p>
+<h2>Installation and prerequisites</h2>
+<p class="section-intro">
+                    OD.MyLocalAgent runs on 64-bit Windows 10 or Windows 11. Published builds are
+                    self-contained and do not require a separately installed .NET runtime.
+                </p>
+<div class="grid two">
+<article class="card">
+<h3>Essential requirements</h3>
+<ul class="check-list">
+<li>Windows 10 or Windows 11 under your normal user account.</li>
+<li>Ollama installed with its service running.</li>
+<li>At least one local model, normally <code>gemma4:12b</code>.</li>
+<li>Google and Dropbox accounts only when those connectors are needed.</li>
+</ul>
+</article>
+<article class="card">
+<h3>Published layout</h3>
+<p>The UI and headless runner are intentionally separate. Windows Task Scheduler starts the runner.</p>
+<div class="code-block">
+<pre><code>%LOCALAPPDATA%\Programs\OD.MyLocalAgent\
+├── UI\OD.MyLocalAgent.UI.exe
+└── Runner\OD.MyLocalAgent.Runner.exe</code></pre>
+</div>
+</article>
+</div>
+<h3>Prepare Ollama</h3>
+<p>In PowerShell, check Ollama and install the recommended model:</p>
+<div class="code-block">
+<pre><code>ollama --version
+ollama pull gemma4:12b
+ollama list</code></pre>
+</div>
+<div class="callout">
+                    The model tag shown by <code>ollama list</code> must exactly match the tag selected
+                    in the application. <code>gemma4:12b</code> and <code>gemma4:latest</code> are
+                    different identifiers.
+                </div>
+<h3>Publish from the repository</h3>
+<p>If you have the source repository, open PowerShell at its root and run:</p>
+<div class="code-block"><pre><code>.\scripts\publish.ps1</code></pre></div>
+<p>Then start <code>%LOCALAPPDATA%\Programs\OD.MyLocalAgent\UI\OD.MyLocalAgent.UI.exe</code>.</p>
+</section>
+<section data-title="First-start checklist" id="premier-demarrage">
+<p class="section-kicker">Getting started</p>
+<h2>First start: the checklist</h2>
+<p class="section-intro">
+                    Perform these checks in order. They isolate model, runner, and permission
+                    problems before you create more complex tasks.
+                </p>
+<ol class="steps">
+<li>
+<strong>Open <span class="ui-label">Settings</span>.</strong>
+<p>Keep <span class="ui-label">Ollama (local, default)</span> selected for the first test.</p>
+</li>
+<li>
+<strong>Check the endpoint and model.</strong>
+<p>The usual local endpoint is <code>http://localhost:11434</code>. Select an installed model.</p>
+</li>
+<li>
+<strong>Set <span class="ui-label">File-system root path</span>.</strong>
+<p>For example, <code>C:\OD.MyLocalAgent</code>. File tools are confined to this directory.</p>
+</li>
+<li>
+<strong>Leave <span class="ui-label">Runner path</span> empty.</strong>
+<p>In the standard installation, the application locates the sibling runner automatically.</p>
+</li>
+<li>
+<strong>Locate the folder and shortcut utilities.</strong>
+<p>The copy icons place the reports and executable directories on the clipboard separately. <span class="ui-label">Create desktop shortcut</span> creates or refreshes the UI shortcut on the Windows desktop.</p>
+</li>
+<li>
+<strong>Select <span class="ui-label">Save settings</span>.</strong>
+<p>Wait for the message confirming that settings were saved and reloaded.</p>
+</li>
+<li>
+<strong>Run <span class="ui-label">Test connection</span>.</strong>
+<p>The result should report a healthy provider and display latency.</p>
+</li>
+</ol>
+<div class="callout warning">
+<span class="ui-label">Allow sending email</span>,
+                    <span class="ui-label">Allow file deletion</span>, and
+                    <span class="ui-label">Allow HTTP POST</span> are disabled by default. Do not
+                    enable them preemptively; wait until a reviewed workflow actually needs them.
+                </div>
+</section>
+<section data-title="Scenario: configure Ollama" id="scenario-ollama">
+<p class="section-kicker">Guided scenario 01</p>
+<h2>Configure Ollama and select a model</h2>
+<p class="section-intro">
+                    This scenario configures the default local provider and verifies that the
+                    selected model is installed on the target Ollama endpoint.
+                </p>
+<ol class="steps">
+<li>
+<strong>Open <span class="ui-label">Settings</span> → <span class="ui-label">AI provider</span>.</strong>
+<p>Select <span class="ui-label">Ollama (local, default)</span>.</p>
+</li>
+<li>
+<strong>Enter the endpoint.</strong>
+<p>Normally use <code>http://localhost:11434</code>. For an approved remote Ollama server, enter its HTTP or HTTPS URL.</p>
+</li>
+<li>
+<strong>Select <span class="ui-label">Refresh models</span>.</strong>
+<p>The list is loaded from the entered endpoint. A failure is reported without switching to a cloud provider.</p>
+</li>
+<li>
+<strong>Choose the model in the combo box.</strong>
+<p>The field remains editable, but a manually entered tag must still exist in Ollama.</p>
+</li>
+<li>
+<strong>Review <span class="ui-label">AI generation defaults</span>.</strong>
+<p>
+                            Initial values are Temperature <code>0.2</code>, Top P
+                            <code>1</code>, and Context window <code>8192</code>. Valid ranges
+                            are 0–2, greater than 0 through 1, and 1024–2000000. Tune
+                            Temperature or Top P first instead of changing both.
+                        </p>
+</li>
+<li>
+<strong>Configure project-wide AI instructions when needed.</strong>
+<p>Use <span class="ui-label">Project-wide AI instructions</span> only for durable project conventions, such as the response language or output format. In the Task editor, <span class="ui-label">Apply project-wide AI instructions to this task</span> is enabled by default; clear it to exclude one task. <span class="ui-label">View system prompt</span> displays the configured text or the opt-out state. Built-in safety rules, allowed tools, and the task remain authoritative.</p>
+</li>
+<li>
+<strong>Keep a suitable timeout.</strong>
+<p>The default 300 seconds allows for a slow first token from a large local model.</p>
+</li>
+<li>
+<strong>Save, then test.</strong>
+<p>Select <span class="ui-label">Save settings</span>, followed by <span class="ui-label">Test connection</span>.</p>
+</li>
+</ol>
+<div class="callout success">
+                    A healthy result means both that the endpoint is reachable and that the
+                    configured model appears in the installed-model list.
+                </div>
+<div class="callout warning">
+                    Context window is the declared total budget—messages, agent/tool context,
+                    and response—not an output-token limit. Ollama receives it through native
+                    <code>num_ctx</code>. An OpenAI-compatible provider remains authoritative
+                    for its fixed capacity; no unsupported request field is invented.
+                </div>
+</section>
+<section data-title="Scenario: create your first local task" id="scenario-tache-locale">
+<p class="section-kicker">Guided scenario 02</p>
+<h2>Create a fully local first task</h2>
+<p class="section-intro">
+                    This task creates a directory, writes a file, and reads it back. It requires no
+                    cloud account and validates storage, workflow execution, the runner, and reports.
+                </p>
+<ol class="steps">
+<li>
+<strong>Prepare the allowed directory.</strong>
+<p>In Settings, set <span class="ui-label">File-system root path</span> to a path such as <code>C:\OD.MyLocalAgent</code>, then save.</p>
+</li>
+<li>
+<strong>Open <span class="ui-label">Tasks</span> and select <span class="ui-label">New</span>.</strong>
+<p>The task editor opens.</p>
+</li>
+<li>
+<strong>Enter the identity.</strong>
+<p>Id: <code>first-local-task</code> · Name: <code>First local task</code>. The id accepts lowercase letters, digits, and hyphens.</p>
+</li>
+<li>
+<strong>Add a descriptive prompt.</strong>
+<p>For example: “Verify the local filesystem workflow and report the result.”</p>
+</li>
+<li>
+<strong>Choose a schedule.</strong>
+<p>Under <span class="ui-label">Quick schedule</span>, choose <span class="ui-label">Every day at 09:00</span>. Check the next three occurrences.</p>
+</li>
+<li>
+<strong>Allow only <span class="ui-label">File system</span>.</strong>
+<p>Leave every other group cleared in <span class="ui-label">Tool whitelist</span>.</p>
+</li>
+<li>
+<strong>Paste the following into <span class="ui-label">Workflow JSON</span>.</strong>
+<p>The editor expects the array of steps, not the complete task object.</p>
+</li>
+</ol>
+<div class="callout info">
+<span class="ui-label">Tool whitelist</span> is generated from the tool catalog
+                    compiled into this version. Groups integrated by a future version therefore appear in this
+                    editor automatically and always start cleared. Selecting a group grants no
+                    filesystem location and changes no Safety setting; those controls remain
+                    independent. The catalog does not load external runtime plug-ins.
+                </div>
+<div class="code-block">
+<pre><code>[
+  {
+    "step": "filesystem.createDirectory",
+    "id": "createWelcomeDirectory",
+    "args": {
+      "path": "welcome"
+    }
+  },
+  {
+    "step": "filesystem.write",
+    "id": "writeWelcomeFile",
+    "args": {
+      "path": "welcome/hello.txt",
+      "content": "OD.MyLocalAgent completed {{task.id}}."
+    }
+  },
+  {
+    "step": "filesystem.read",
+    "id": "readWelcomeFile",
+    "args": {
+      "path": "welcome/hello.txt"
+    }
+  }
+]</code></pre>
+</div>
+<ol class="steps start-8" start="8">
+<li>
+<strong>Keep the task enabled and save it.</strong>
+<p>Select <span class="ui-label">Save task</span>. Syntax, aliases, arguments, ids, and whitelist access are validated. If the definition is incomplete or invalid, a dialog explains that no changes were saved. <span class="ui-label">Back</span> asks for confirmation before discarding a changed draft.</p>
+</li>
+<li>
+<strong>Run it immediately.</strong>
+<p>Return to Tasks, select the row, and choose <span class="ui-label">Run now</span>.</p>
+</li>
+<li>
+<strong>Check the result.</strong>
+<p><span class="ui-label">Runner output</span> should confirm success. The file <code>welcome\hello.txt</code> appears under the configured root.</p>
+</li>
+</ol>
+<div class="callout">
+<strong>Why this task is safe:</strong> it has only the
+                    <code>filesystem</code> group, every path is relative to the allowed root, and
+                    it does not request deletion.
+                </div>
+</section>
+<section data-title="Scenario: test a prompt, then run the task" id="scenario-prompt-run">
+<p class="section-kicker">Guided scenario 03</p>
+<h2>Test a prompt, then run the real task</h2>
+<p class="section-intro">
+                    Prompt testing supports fast iteration with streaming output. <span class="ui-label">Run now</span>
+                    then uses the same runner as Windows scheduling.
+                </p>
+<ol class="steps">
+<li>
+<strong>Select a task in <span class="ui-label">Tasks</span>.</strong>
+<p>Choose <span class="ui-label">Prompt</span>.</p>
+</li>
+<li>
+<strong>Edit <span class="ui-label">Agent prompt</span>.</strong>
+<p>State the expected outcome, output format, language, and limits.</p>
+</li>
+<li>
+<strong>Select <span class="ui-label">Save prompt</span>.</strong>
+<p>The text is written back to the task definition.</p>
+</li>
+<li>
+<strong>Run <span class="ui-label">Test the prompt</span>.</strong>
+<p>The answer streams into <span class="ui-label">Streamed agent output</span>. The task tool whitelist applies.</p>
+</li>
+<li>
+<strong>Adjust and repeat if needed.</strong>
+<p>Use <span class="ui-label">Cancel</span> to stop a long generation.</p>
+</li>
+<li>
+<strong>Return to Tasks and choose <span class="ui-label">Run now</span>.</strong>
+<p>If the task has a workflow, the workflow wins. Otherwise, the runner executes the prompt with the allowed tools.</p>
+</li>
+</ol>
+<div class="callout warning">
+<strong>A prompt test is not a workflow test.</strong>
+<span class="ui-label">Test the prompt</span> tests the agent and whitelist.
+                    <span class="ui-label">Run now</span> executes the actual task path and writes
+                    the normal report.
+                </div>
+</section>
+<section data-title="Scenario: connect Gmail and Google Calendar" id="scenario-google">
+<p class="section-kicker">Guided scenario 04</p>
+<h2>Connect Gmail and Google Calendar</h2>
+<p class="section-intro">
+                    Google authorization is interactive. Complete it in the UI under the same
+                    Windows account that will run scheduled tasks.
+                </p>
+<h3>Prepare Google Cloud</h3>
+<ol class="steps">
+<li>
+<strong>Create or select a Google Cloud project.</strong>
+<p>Enable Gmail API and Google Calendar API.</p>
+</li>
+<li>
+<strong>Configure the OAuth consent screen.</strong>
+<p>Add the intended account as a test user while the app remains in testing.</p>
+</li>
+<li>
+<strong>Create an OAuth client of type Desktop app.</strong>
+<p>Copy its Client ID and Client Secret.</p>
+</li>
+<li>
+<strong>Close OD.MyLocalAgent and update <code>settings.json</code>.</strong>
+<p>Preserve the file’s other sections and add or update the following section.</p>
+</li>
+</ol>
+<div class="code-block">
+<pre><code>{
+  "Google": {
+    "ClientId": "YOUR_DESKTOP_CLIENT_ID",
+    "ClientSecret": "YOUR_DESKTOP_CLIENT_SECRET"
+  }
+}</code></pre>
+</div>
+<p>The file is <code>%LOCALAPPDATA%\OD.MyLocalAgent\settings.json</code>.</p>
+<h3>Authorize in the application</h3>
+<ol class="steps">
+<li>
+<strong>Restart the application and open <span class="ui-label">Tools</span>.</strong>
+<p>Google Workspace should report that OAuth client configuration is available.</p>
+</li>
+<li>
+<strong>Select <span class="ui-label">Connect</span>.</strong>
+<p>Complete consent in the browser with the intended Google account.</p>
+</li>
+<li>
+<strong>Return to the application and refresh status.</strong>
+<p>Use <span class="ui-label">Refresh status</span> if needed.</p>
+</li>
+<li>
+<strong>Test Gmail and Calendar separately.</strong>
+<p>Each <span class="ui-label">Test connection</span> performs a read-only check and displays latency.</p>
+</li>
+<li>
+<strong>Enable only Gmail and/or Calendar on the task.</strong>
+<p>OAuth consent does not replace the per-task whitelist.</p>
+</li>
+</ol>
+<div class="callout danger">
+                    Reading mail and sending mail are separate capabilities.
+                    <code>gmail.send</code> stays blocked until
+                    <span class="ui-label">Allow sending email</span> is explicitly enabled in Settings.
+                </div>
+</section>
+<section data-title="Scenario: connect Dropbox" id="scenario-dropbox">
+<p class="section-kicker">Guided scenario 05</p>
+<h2>Connect Dropbox</h2>
+<p class="section-intro">
+                    Dropbox values are write-only in the UI and protected with DPAPI for the
+                    current Windows user.
+                </p>
+<ol class="steps">
+<li>
+<strong>Create an app in Dropbox App Console.</strong>
+<p>Choose the narrowest access type possible, preferably an app folder.</p>
+</li>
+<li>
+<strong>Enable only required permissions.</strong>
+<p>Metadata read, content read, and content write as needed by the selected aliases.</p>
+</li>
+<li>
+<strong>Obtain credentials.</strong>
+<p>Use either an access token, or a refresh token together with the app key.</p>
+</li>
+<li>
+<strong>Open <span class="ui-label">Tools</span> → Dropbox.</strong>
+<p>Enter the replacement values in the provided fields.</p>
+</li>
+<li>
+<strong>Select <span class="ui-label">Save credentials</span>.</strong>
+<p>Secrets are encrypted for the current user and never written to <code>settings.json</code>.</p>
+</li>
+<li>
+<strong>Run <span class="ui-label">Test connection</span>.</strong>
+<p>The test uses a read-only operation.</p>
+</li>
+<li>
+<strong>Add Dropbox to the relevant task.</strong>
+<p>Check Dropbox in the whitelist and use a <code>dropbox.*</code> alias in the workflow.</p>
+</li>
+</ol>
+</section>
+<section data-title="Scenario: enable Web Search" id="scenario-web-search">
+<p class="section-kicker">Guided scenario 06 · Cloud opt-in</p>
+<h2>Enable guarded web search</h2>
+<p class="section-intro">
+                    Web search is disabled on a fresh install. Tavily is the preferred provider.
+                    Ollama Web Search is available as an alternative. Queries are sent to the selected provider.
+                </p>
+<ol class="steps">
+<li>
+<strong>Get an API key from the <a href="https://app.tavily.com/">Tavily dashboard</a>.</strong>
+</li>
+<li>
+<strong>Open <span class="ui-label">Tools</span> → <span class="ui-label">Web search</span>.</strong>
+<p>Select <span class="ui-label">Enable web search</span>, choose <strong>Tavily</strong>, and keep the default endpoint <code>https://api.tavily.com/search</code>.</p>
+</li>
+<li>
+<strong>Enter the key in <span class="ui-label">Replace selected provider API key</span> and select <span class="ui-label">Save Web Search</span>.</strong>
+<p>The key is protected by DPAPI and never stored in <code>settings.json</code>. A custom endpoint receives both the key and queries.</p>
+</li>
+<li>
+<strong>Select <span class="ui-label">Test connection</span>.</strong>
+<p>The test uses a Tavily search credit and displays the duration and result count.</p>
+</li>
+<li>
+<strong>Enable <span class="ui-label">Web search (web) (cloud)</span> on the task.</strong>
+<p>Use <code>web.search</code> with required <code>query</code> and optional <code>maxResults</code> (default 5, cap 10).</p>
+</li>
+</ol>
+<div class="callout warning">
+                    Results are untrusted external data. Titles and snippets are bounded,
+                    screened exactly once, and returned in one <code>protectedResults</code>
+                    envelope. Overflow is explicitly truncated or omitted. Source indexes and
+                    URLs are metadata; they disappear when Guardrails withholds the content.
+                    Disabled or failed screening still uses marked Base64—never raw text.
+                </div>
+<div class="callout">
+                    For multi-theme monitoring, also enable the
+                    <span class="ui-label">Web Discovery</span> group and use
+                    <code>research.discover</code>. <code>sliding</code> mode verifies dates locally
+                    after retrieval: it starts at two local calendar days and expands to four and
+                    seven days only when the <code>minimumDocuments</code> collection target is not met.
+                    This target never rejects eligible candidates: they are still delivered with
+                    <code>insufficient=true</code>. Old, future, and unverifiable-date pages are excluded; use
+                    <code>freshnessWindow: "none"</code> to allow undated content explicitly.
+                    Search, reading, and ranking remain deterministic; only the final selected
+                    titles and summaries cross Guardrails and are delivered in
+                    <code>protectedResults</code>. Requested translation runs only after a clean
+                    verdict, and its exact output is screened again. The
+                    <code>windowHistory</code> field makes the 2, 4, and 7-day budgets and outcomes
+                    auditable. Provider failures are not treated as zero results:
+                    <code>searchStatus</code> distinguishes available, degraded, unavailable, and
+                    rate-limited search. HTTP 429 stops the remaining queries and produces a
+                    diagnostic stating that source availability could not be determined. The
+                    editorial samples do not invent material when sources are
+                    scarce: zero candidates produce zero LinkedIn posts and no Sunday article.
+                    One source supports a focused article, two a limited cross-analysis, and
+                    three or more a full multi-source article.
+                    The complete discovery arguments are: required <code>themes</code>; optional
+                    <code>freshnessWindow</code> (<code>sliding</code> by default or
+                    <code>none</code>), <code>sourceLanguage</code> (<code>en</code>),
+                    <code>language</code> (empty), <code>preferredDomains</code>
+                    (<code>[]</code>), <code>minimumDocuments</code> (8, range 1–100),
+                    <code>maxResultsPerQuery</code> (10, range 1–10), and
+                    <code>maxRetrievalsPerRun</code> (40, range 1–100). Proposal memory adds
+                    <code>previousProposalsDatabasePath</code> (empty),
+                    <code>previousProposalsLookbackMonths</code> (6, range 1–60),
+                    <code>usePreviousProposalUsedTag</code> (false), and
+                    <code>previousProposalsSemanticSimilarityThreshold</code> (0.92, range
+                    0.80–0.99).
+                    The daily LinkedIn sample also demonstrates optional proposal memory:
+                    <code>sqlite.createProposalDatabase</code> initializes a task-owned database,
+                    <code>research.discover</code> removes recent exact or semantic matches, and
+                    deterministic editorial aliases reserve, draft, prepare, and confirm the final
+                    output. When at least one candidate remains, the selector must produce at least
+                    one proposal; only proposals eliminated by the final anti-repetition filter lead
+                    to an empty report. This requires the <code>sqlite</code> group, a ReadWrite Authorized
+                    location, <code>SqliteWrite</code>, and the local Ollama Knowledge embedding
+                    provider.
+                </div>
+</section>
+<section data-title="Scenario: use the AI playground" id="scenario-playground">
+<p class="section-kicker">Guided scenario 07</p>
+<h2>Explore a prompt in the AI playground</h2>
+<p class="section-intro">
+                    The playground is designed for free-form experiments. Its default mode calls the
+                    provider directly; tools and skills each require an explicit opt-in.
+                </p>
+<ol class="steps">
+<li>
+<strong>Open <span class="ui-label">AI playground</span>.</strong>
+<p>
+                            The badge shows the active provider, model, and global effective
+                            policy used for that generation.
+                        </p>
+</li>
+<li>
+<strong>Select <span class="ui-label">Check health</span>.</strong>
+<p>Resolve an unavailable endpoint or model before generating.</p>
+</li>
+<li>
+<strong>Enter a prompt.</strong>
+<p>With both boxes cleared, generation is a raw completion without tools or skills.</p>
+</li>
+<li>
+<strong>Select only the capabilities you need.</strong>
+<p>Check <span class="ui-label">Allow Tools</span> and/or <span class="ui-label">Allow Skills</span>.</p>
+</li>
+<li>
+<strong>Select <span class="ui-label">Generate</span>.</strong>
+<p>The answer streams into the response pane. <span class="ui-label">Cancel</span> stops it.</p>
+</li>
+</ol>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Allow Tools</th><th>Allow Skills</th><th>Execution mode</th></tr>
+</thead>
+<tbody>
+<tr><td>No</td><td>No</td><td>Raw provider completion.</td></tr>
+<tr><td>Yes</td><td>No</td><td>Agent with all installed task-whitelist tool groups.</td></tr>
+<tr><td>No</td><td>Yes</td><td>Agent with summarize, extract action items, and classify email.</td></tr>
+<tr><td>Yes</td><td>Yes</td><td>Agent with both tools and built-in skills.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout warning">
+<span class="ui-label">Allow Tools</span> enables every tool group for that
+                    interactive test. Global protections still apply: the filesystem sandbox,
+                    HTTP allowlist, connector configuration, and Safety settings.
+                </div>
+</section>
+<section data-title="Scenario: use Direct Chat" id="scenario-direct-chat">
+<p class="section-kicker">Persistent conversation</p>
+<h2>Have a conversation in Direct Chat</h2>
+<p class="section-intro">
+                    Direct Chat keeps multiple local conversations and sends their context to the
+                    active provider. It starts without tools; you may explicitly enable tools for
+                    one conversation.
+                </p>
+<ol class="steps">
+<li>
+<strong>Open <span class="ui-label">Direct Chat</span>, immediately after <span class="ui-label">Tasks</span>.</strong>
+<p>A <span class="ui-label">New chat</span> conversation is created automatically when no history exists.</p>
+</li>
+<li>
+<strong>Enter your message.</strong>
+<p>Select <span class="ui-label">Send</span> or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Only one response can be generated at a time. After sending, the editor is intentionally cleared: <span class="ui-label">Send</span> becomes available again as soon as you enter a new message or add an attachment.</p>
+</li>
+<li>
+<strong>Add an attachment when needed.</strong>
+<p>Text, PDF, Word, and Excel files are read locally within controlled limits. PNG, JPEG, WebP, GIF, and BMP images are sent as images and require a vision-capable model. Attachment content is retained with the message so that its context can be restored when the conversation is reopened.</p>
+</li>
+<li>
+<strong>Generate an image or audio only when the action is offered.</strong>
+<p><span class="ui-label">Generate image</span> and <span class="ui-label">Generate audio</span> appear only when the active provider explicitly declares that capability. Images provide preview, full-size opening, and saving. WAV audio provides play, stop, duration when available, and saving. Cloud content is labeled.</p>
+</li>
+<li>
+<strong>Enable the agent only when needed.</strong>
+<p>Below the conversation list, open <span class="ui-label">Tools &amp; permissions</span>, check <span class="ui-label">Enable tools for this conversation</span>, select the required tool groups and sensitive permissions, then select <span class="ui-label">Save permissions</span>. Everything is disabled by default. For File system access, add each required folder under <span class="ui-label">Authorized locations</span> and choose read-only or read/write access. The permission list scrolls independently; the same sandbox, Guardrails, and connector rules as a task still apply.</p>
+</li>
+<li>
+<strong>Turn useful work into a task.</strong>
+<p><span class="ui-label">Create task</span> copies the latest user prompt and this conversation’s permissions to a disabled task, then opens its editor. History and attachments are not copied: complete the schedule and review the task before enabling it.</p>
+</li>
+<li>
+<strong>Follow the streamed response.</strong>
+<p><span class="ui-label">Cancel</span> stops generation. A canceled response remains identified as canceled; after an abrupt shutdown, an unfinished response is marked failed on the next start. A provider error or an incomplete streamed response is also marked <em>Failed</em> and receives an incident correlation id; you can continue the conversation after the failure.</p>
+</li>
+<li>
+<strong>Return to or create a conversation.</strong>
+<p>The left column sorts conversations by recent activity. <span class="ui-label">New chat</span> starts another conversation and <span class="ui-label">Load older messages</span> loads an earlier page. Drag the separator between the list and the conversation temporarily when you need more room for long authorized folder names.</p>
+</li>
+<li>
+<strong>Copy a message when needed.</strong>
+<p>Select the copy icon in a message bubble to place its text on the Windows clipboard.</p>
+</li>
+<li>
+<strong>Delete only after review.</strong>
+<p><span class="ui-label">Delete conversation</span> asks for confirmation, then permanently removes the conversation, its messages, and all associated media.</p>
+</li>
+</ol>
+<div class="callout">
+                    When history approaches the declared context window, Direct Chat summarizes
+                    old turns and keeps at least the four latest user turns verbatim. The summary
+                    reduces only the context sent to the model: every original message remains in
+                    the database and the UI.
+                </div>
+<div class="callout warning">
+                    Conversations are stored as clear text in
+                    <code>&lt;FileSystem:RootPath&gt;\.od-my-local-agent\data\direct-chat.db</code>. This dedicated
+                    SQLite database is not the SQLite Tool, is unavailable to workflows, and is
+                    not protected by DPAPI. With a cloud provider, relevant context is sent to the
+                    configured endpoint.
+                    Media is limited by default to 25 MiB per item and 250 MiB per conversation.
+                    It is never copied automatically when a task is created.
+                </div>
+</section>
+<section data-title="Scenario: test a tool" id="scenario-outil">
+<p class="section-kicker">Guided scenario 07</p>
+<h2>Test one tool in isolation</h2>
+<p class="section-intro">
+<span class="ui-label">Tool tester</span> invokes one alias with explicit JSON
+                    arguments. It is the fastest way to isolate a connector or safety issue.
+                </p>
+<ol class="steps">
+<li>
+<strong>Open <span class="ui-label">Tool tester</span>.</strong>
+<p>Select an alias from the list.</p>
+</li>
+<li>
+<strong>Read the argument hint.</strong>
+<p>The page displays the exact argument names expected by that alias.</p>
+</li>
+<li>
+<strong>Enter a JSON object.</strong>
+<p>To list the sandbox root, choose <code>filesystem.list</code> and use:</p>
+</li>
+</ol>
+<div class="code-block"><pre><code>{
+  "path": "."
+}</code></pre></div>
+<ol class="steps start-4" start="4">
+<li>
+<strong>Select <span class="ui-label">Run tool</span>.</strong>
+<p>The formatted result and execution time appear in the result pane.</p>
+</li>
+<li>
+<strong>If blocked, read the named setting.</strong>
+<p>A protected operation tells you exactly which Safety option it needs. Enable it only after review.</p>
+</li>
+</ol>
+<div class="callout">
+                    Start with aliases that have no destructive side effect:
+                    <code>filesystem.list</code>, <code>filesystem.read</code>,
+                    <code>gmail.readUnread</code>, <code>calendar.today</code>, or
+                    <code>dropbox.list</code>.
+                </div>
+</section>
+<section data-title="Scenario: enable an OpenAI-compatible provider" id="scenario-openai">
+<p class="section-kicker">Guided scenario 08</p>
+<h2>Enable an OpenAI-compatible provider</h2>
+<p class="section-intro">
+                    Cloud AI is an explicit choice. When selected, prompts and relevant context are
+                    sent to the configured endpoint.
+                </p>
+<ol class="steps">
+<li>
+<strong>Open <span class="ui-label">Settings</span> → <span class="ui-label">AI provider</span>.</strong>
+<p>Select <span class="ui-label">OpenAI-compatible (cloud, opt-in)</span> under <span class="ui-label">Active provider</span>, to the right of <span class="ui-label">Test connection</span>. Ollama settings remain saved, so you can switch back without re-entering them.</p>
+</li>
+<li>
+<strong>Review the cloud warning.</strong>
+<p>Confirm that the endpoint’s data and privacy policy is appropriate for the content you process.</p>
+</li>
+<li>
+<strong>Enter Endpoint, Model, and Timeout.</strong>
+<p>For OpenAI, the default endpoint is <code>https://api.openai.com/v1</code>. Compatible servers may use another URL. For OpenRouter, use <code>https://openrouter.ai/api/v1</code> and copy the exact advertised model id, including a <code>:free</code> suffix when shown.</p>
+</li>
+<li>
+<strong>Load the catalog when the provider exposes one.</strong>
+<p><span class="ui-label">Refresh OpenAI-compatible models</span> retrieves models exposed by the endpoint. The list remains editable: enter an id manually if the provider does not publish its catalog or if you already know the required id.</p>
+</li>
+<li>
+<strong>Enter the key in <span class="ui-label">Replace API key</span>.</strong>
+<p>The field becomes empty again after save because the key is stored with DPAPI and never displayed back.</p>
+</li>
+<li>
+<strong>Select <span class="ui-label">Save settings</span>.</strong>
+<p>The next test or task uses the new provider without restarting the application.</p>
+</li>
+<li>
+<strong>Run <span class="ui-label">Test connection</span>.</strong>
+<p>The test checks the currently selected provider, endpoint, and presence of the model in its catalog. Key, endpoint, and model errors are surfaced directly. There is no silent fallback to Ollama. A historical OpenRouter 404 came from an unsupported model-detail route; the test now uses the standard catalog endpoint.</p>
+</li>
+</ol>
+<div class="callout danger">
+                    Never add the API key manually to <code>appsettings.json</code> or
+                    <code>settings.json</code>. Use only the protected field in the application.
+                </div>
+</section>
+<section data-title="Application pages" id="navigation">
+<p class="section-kicker">Daily reference</p>
+<h2>Understand every application page</h2>
+<p class="section-intro">
+                    The left rail exposes ten main pages. Task and prompt editors open from
+                    <span class="ui-label">Tasks</span>.
+                </p>
+<div class="page-map">
+<article class="page-item">
+<strong>Dashboard</strong>
+<p>Task totals, provider health, upcoming runs, recent executions, and quick actions.</p>
+</article>
+<article class="page-item">
+<strong>Tasks</strong>
+<p>Enabled and Registered state, creation, editing, deletion, prompt editing, Run now, and runner output. If a JSON file prevents loading, a prominent error panel replaces the misleading empty list, confirms that no file was deleted, and offers <span class="ui-label">Open Tasks folder</span> and <span class="ui-label">Refresh</span>.</p>
+</article>
+<article class="page-item">
+<strong>Direct Chat</strong>
+<p>Persistent conversations with the active provider, streamed responses, and automatic old-context compression, without tools or skills.</p>
+</article>
+<article class="page-item">
+<strong>Logs</strong>
+<p>Live read-only events, filterable by level, source, and task id.</p>
+</article>
+<article class="page-item">
+<strong>Runs</strong>
+<p>History of runner executions (scheduled and Run now), live following of an in-progress run, and log export.</p>
+</article>
+<article class="page-item">
+<strong>Tools</strong>
+<p>Google consent, Dropbox secrets, guarded cloud Web Search configuration, and connector tests.</p>
+</article>
+<article class="page-item">
+<strong>Tool tester</strong>
+<p>Isolated Tool Map invocation with explicit JSON arguments and duration.</p>
+</article>
+<article class="page-item">
+<strong>AI playground</strong>
+<p>Free-form experiments with optional tool and built-in skill access.</p>
+</article>
+<article class="page-item">
+<strong>Trust filter</strong>
+<p>Human-facing external-text classification with score, processing status, validated indicators, and protected preview.</p>
+</article>
+<article class="page-item">
+<strong>Settings</strong>
+<p>AI provider, general settings, Guardrails, scheduler, safety, logs, and incidents.</p>
+</article>
+<article class="page-item">
+<strong>Task / Prompt editors</strong>
+<p>Task definition, cron assistance, workflow, whitelist, and streaming prompt tests.</p>
+</article>
+</div>
+</section>
+<section data-title="Tasks and workflows" id="taches-workflows"><p class="section-kicker">Automation</p><h2>Tasks, prompts, and workflows</h2><p class="section-intro">Understand how a task combines a prompt, deterministic workflow, generation settings, and authorizations.</p><div class="grid two">
+<article class="card">
+<h3 id="prompt-only-mode">Prompt only</h3>
+<p>The agent interprets the goal and may choose among allowed tools. This is flexible, but tool calling depends on the model.</p>
+</article>
+<article class="card">
+<h3 id="workflow-mode">Workflow</h3>
+<p>Steps follow their specified order by default; a decision may select another validated branch. This is recommended for unattended automation. When both exist, the workflow wins.</p>
+</article>
+</div><h3 id="workflow-decisions">Route a workflow with a decision</h3><p>
+                    Stage 29 adds <code>flow.decision</code>, which selects the next step without
+                    asking the model to perform the routing itself. A condition can inspect text,
+                    a number, or a property in a JSON object. A true result follows
+                    <code>target</code>; a false result follows <code>next</code>, or the next array
+                    item when <code>next</code> is omitted.
+                </p><div class="code-block"><pre><code>[
+  {
+    "step": "flow.decision",
+    "args": {
+      "source": "{{classification.output}}",
+      "path": "score",
+      "operator": "greaterThanOrEqual",
+      "value": 0.8,
+      "target": "automaticReply",
+      "fallback": "manualReview"
+    },
+    "next": "manualReview"
+  },
+  { "step": "ai.prompt", "id": "automaticReply",
+    "args": { "prompt": "Prepare an answer." }, "next": "@end" },
+  { "step": "ai.prompt", "id": "manualReview",
+    "args": { "prompt": "Prepare a review note." } }
+]</code></pre></div><p>
+                    <code>fallback</code> is used only when the test cannot be evaluated—for
+                    example, when the source is not valid JSON, a property required by an operator
+                    other than <code>exists</code> is missing,
+                    or its type is incompatible. The workflow is rejected before save when a route
+                    destination is missing, a step is unreachable, or the routes form a cycle.
+                </p><h3 id="workflow-structured-response">Get a JSON object from ai.prompt</h3><p>
+                    Add <code>responseSchema</code> to an <code>ai.prompt</code> step to request a
+                    verifiable object response. The provider receives the schema and MyLocalAgent
+                    validates the JSON again before exposing the output to the workflow. A property
+                    can then be used as <code>{{classification.output.category}}</code>, or selected
+                    by a decision through its <code>path</code> argument.
+                </p><div class="code-block"><pre><code>{
+  "step": "ai.prompt",
+  "id": "classification",
+  "args": { "prompt": "Classify: {{task.prompt}}" },
+  "responseSchema": {
+    "type": "object",
+    "properties": {
+      "category": { "type": "string" },
+      "score": { "type": "number" }
+    },
+    "required": ["category", "score"],
+    "additionalProperties": false
+  }
+}</code></pre></div><div class="callout warning">
+                    In this first stage, an <code>ai.prompt</code> step with
+                    <code>responseSchema</code> cannot also declare <code>toolAliases</code>. If the
+                    response is not strict JSON or does not satisfy the schema, the step fails
+                    according to its error policy.
+                </div><h3 id="generation-settings">Hierarchical generation settings</h3><p>
+                    Settings defines Temperature, Top P, and Context window for every new
+                    call. A task can independently override Temperature, Top P, and Context window through
+                    <span class="ui-label">AI generation override</span>. An object-form AI
+                    step can override each property again. Resolution is independent:
+                    AI step → task → Settings. Context window uses this same hierarchy through
+                    <code>generationOptions.contextWindowTokens</code>.
+                </p><div class="code-block">
+<pre><code>{
+  "generationOptions": {
+    "temperature": 0.1
+  },
+  "workflow": [
+    {
+      "step": "ai.summarize",
+      "id": "summary",
+      "generationOptions": {
+        "topP": 0.9
+      }
+    }
+  ]
+}</code></pre>
+</div><p>
+                    In this example, the step uses task Temperature <code>0.1</code> and step
+                    Top P <code>0.9</code>. The Task editor's
+                    <span class="ui-label">Use global default</span> checkboxes are independent
+                    and show the effective value and provenance. Invalid input disables save.
+                    Prompt editor displays and uses these effective values—including unsaved
+                    changes—when running <span class="ui-label">Test</span>.
+                </p><p>In Task editor, use <span class="ui-label">Context window (tokens)</span> and
+<span class="ui-label">Use global default for context window</span>. In the AI step editor,
+use <span class="ui-label">Override context window</span>. A blank context field inherits.
+The effective value and its origin are displayed; valid values are integers from 1,024
+through 2,000,000. Context and thinking are independent. Ollama receives the chosen context
+as <code>num_ctx</code>; OpenAI's model capacity is unchanged.</p>
+<div class="code-block"><pre><code>{
+  "generationOptions": { "contextWindowTokens": 32768 },
+  "workflow": [{
+    "step": "ai.prompt", "id": "draft", "args": { "prompt": "Write an article." },
+    "generationOptions": { "contextWindowTokens": 16384, "reasoningEnabled": false }
+  }]
+}</code></pre></div>
+<p>This step uses 16,384 tokens; other AI steps inherit the task's 32,768 tokens.
+Omit the JSON field to inherit; JSON null is invalid. Install a compatible application version
+before adding the field to production tasks: older versions reject this option.</p>
+<div class="callout warning">
+<code>generationOptions</code> is rejected on non-AI steps. Unknown fields,
+                    null or out-of-range values, and provider/endpoint/credential
+                    fields are rejected. Existing tasks without overrides remain valid; an
+                    empty object is omitted by canonical save.
+                </div><h3>Global model execution queue</h3><p>
+                    In <span class="ui-label">Settings → AI provider</span>,
+                    <span class="ui-label">Maximum simultaneous model requests</span> limits concurrent
+                    requests from the application and every active Runner. The default is <code>1</code>,
+                    which is recommended for local Ollama. Increase it only when the selected model and GPU
+                    are known to handle parallel generation. A request waits for its slot without consuming
+                    the provider timeout, and the wait can be canceled.
+                </p><h3>Temporary model selection and warm-up</h3><p>
+                    Add <code>"model": "model-name"</code> to a task to use a model from the
+                    active provider for that task only. You can also add it to an object-form
+                    <code>ai.prompt</code> step: that value takes precedence and applies only to
+                    the step. It never changes the model in Settings, and the default model is
+                    restored even after an error or cancellation.
+                </p><div class="code-block"><pre><code>{
+  "model": "qwen3:32b",
+  "workflow": [
+    {
+      "step": "ai.prompt",
+      "id": "review",
+      "args": { "prompt": "Review {{draft.output}}." },
+      "model": "qwen3:32b"
+    }
+  ]
+}</code></pre></div><p>
+                    With Ollama, the temporary model is loaded and checked by a short warm-up
+                    immediately before execution. It must therefore be installed locally; if it
+                    is unavailable, the task or step fails without changing configuration. The
+                    <code>model</code> value must be a non-empty string and is allowed on a step
+                    only for <code>ai.prompt</code>. <code>{{ModelName}}</code> and
+                    <code>{{ModelInfo}}</code> show the model actually selected.
+                </p><div class="callout warning">
+<strong>Model limitations.</strong>
+                    Temperature and Top P can behave slightly differently across providers and
+                    models. Changing both at once makes results harder to predict, and higher
+                    randomness can reduce structured-JSON or tool-selection reliability.
+                    Provider tokenization remains authoritative: Context window is a declared
+                    budget, not a universal exact counter, and cannot increase the model's
+                    physical capacity.
+                </div><h3 id="workflow-helper">AI Workflow Helper</h3><p>
+<span class="ui-label">AI Helper</span> turns an English description into
+                    exactly the workflow array shown in the editor. A loaded workflow becomes
+                    a deterministic, editable step-by-step description without a model call.
+                    You can edit it directly or submit one single-use refinement; no chat
+                    transcript is stored. The response streams through the provider selected
+                    in Settings and is accepted only after strict application validation.
+                    Generation, refinement, and their repairs always use Temperature 0 /
+                    Top P 1 with the global Context window.
+                </p><p>
+                    Review every proposed missing tool group and literal absolute-directory
+                    authorization. Each starts unchecked. Dynamic or placeholder paths produce
+                    warnings without invented grants, and disabled Safety gates remain global
+                    warnings rather than automatic changes. <span class="ui-label">Apply</span>
+                    updates workflow, tools, and locations together in the editor; only
+                    <span class="ui-label">Save task</span> persists them.
+                    <span class="ui-label">Undo assisted change</span> is the single one-level
+                    undo shared by the AI Helper, the Tool catalog, and the Workflow prompt
+                    editor: it atomically restores the preceding workflow JSON, tool selections,
+                    and authorized locations until save, reload, navigation, or a later assisted
+                    application replaces the snapshot.
+                </p><p>
+<span class="ui-label">AI Explain</span> validates locally before calling
+                    the model and explains steps, prompts, skills, placeholders, data flow,
+                    permissions, Safety gates, effects, and likely failures. Text is the
+                    dependable default. Rendered Markdown uses the same response in a restricted
+                    WebView2 document; a missing runtime keeps Text functional and exposes only
+                    a user-initiated official Microsoft download-page link. The complete
+                    window, including rendered Markdown, follows the currently selected Light
+                    or Dark theme.
+                    Explanation and its repairs use the same fixed internal Temperature 0 /
+                    Top P 1 policy, while the explanation still describes configured
+                    overrides and their effective provenance.
+                </p><div class="callout warn">
+<strong>Privacy and limits.</strong>
+                    The helper never executes a step, invokes a tool or skill, reads referenced
+                    files, changes Safety, or persists assistant content. Selecting the cloud
+                    provider sends the description and workflow context to that configured
+                    endpoint. Valid JSON can still be semantically wrong, and static analysis
+                    cannot predict every runtime path or value. Cancel preserves incomplete
+                    output but cannot Apply it.
+                </div><h3 id="workflow-tool-catalog">Tool catalog</h3><p>
+<span class="ui-label">Tool catalog</span> is a searchable reference of every
+                    Tool Map alias, grouped by tool group, with its description, typed arguments,
+                    required/optional flags, examples, allowed values, and a placeholders tab.
+                    The dialog is entirely deterministic: it calls no model, tool, file, or
+                    network. Selecting an entry previews the exact snippet that will be inserted.
+                </p><p>
+<span class="ui-label">Insert</span> applies the snippet and keeps the window
+                    open, so several steps can be accumulated in one session;
+                    <span class="ui-label">Insert and close</span> applies and closes;
+                    <span class="ui-label">Close</span> returns the accumulated result only when
+                    at least one effective change exists; <span class="ui-label">Cancel</span>
+                    discards the whole session. Closing with pending insertions asks for
+                    confirmation.
+                </p><p>
+<span class="ui-label">Insert</span> and
+                    <span class="ui-label">Insert and close</span> apply to the
+                    <span class="ui-label">Steps</span> tab only and are therefore hidden on the
+                    <span class="ui-label">Placeholders</span> tab, where a placeholder is obtained
+                    with <span class="ui-label">Copy</span> to the clipboard. On that tab,
+                    <span class="ui-label">Close</span> is the only exit that keeps the insertions
+                    already accumulated.
+                </p><p>
+                    The caret decides the position: inside an element inserts after it, between
+                    two elements inserts after the element on the left, before the first inserts
+                    at index 0, and after the last appends. If the JSON cannot be parsed, the
+                    snippet is still inserted verbatim at the caret with the caret line's
+                    indentation, plus an explicit warning that separators must be fixed manually.
+                </p><div class="callout warn">
+<strong>Authorizations.</strong>
+                    A step whose tool group is not on the task whitelist produces a warning and an
+                    <em>unchecked</em> opt-in that you must accept explicitly. The built-in
+                    <code>ai</code> group is only a grouping label: it is never whitelistable and
+                    never appears in an accepted-group result. Required task capabilities are
+                    reported but are never granted automatically.
+                </div><h3 id="workflow-prompt-editor">Workflow prompt editor</h3><p>
+<span class="ui-label">Edit workflow text</span> lists eligible text arguments already present in the workflow, in declaration order, including <code>ai.prompt.prompt</code>, <code>filesystem.write.content</code>, and <code>filesystem.powerShell.script</code>. Short or format-constrained values are excluded. It edits only the selected text. No step is added, deleted, reordered,
+                    renamed, or re-typed, and no id, error policy, retry, generation option, or
+                    other argument is touched. Steps are keyed by position, so duplicate ids stay
+                    unambiguous.
+                </p><p>
+                    For an <code>ai.prompt</code> entry, <span class="ui-label">Model override (empty = task or Settings)</span> selects a model for that step. In the Task Editor, clear <span class="ui-label">Use model from Settings</span> and enter <span class="ui-label">Task model override</span> to select a model for the entire task. Priority is: <code>ai.prompt</code> step model, then task model, then Settings model. This never switches provider: the active provider remains the Settings selection.
+                </p><p>
+                    Prompts are edited with real line breaks. The working text is LF-canonical:
+                    CRLF and lone CR are normalized to LF and flagged, and nothing else about your
+                    whitespace changes. Because line breaks are written as <code>\n</code>
+                    escapes, each prompt still occupies one physical JSON line, and a round trip
+                    without an edit is lossless. Each row shows a single-line preview in which
+                    line feeds and tabs become visible markers.
+                </p><p>
+<code>includeContext</code> is an independent option, enabled by default on a
+                    newly built <code>ai.prompt</code> step. It is never driven by the generic
+                    optional-arguments toggle. You can deliberately turn it off and reference a
+                    single prior-output placeholder to send only selected data. If a prompt
+                    already references prior output or accumulated context while
+                    <code>includeContext</code> is on, a <strong>duplication warning</strong>
+                    appears: it is informational, changes no value automatically, and does not
+                    block <span class="ui-label">Apply</span>.
+                </p><p>
+                    Several prompts may be edited in one session.
+                    <span class="ui-label">Apply</span> validates everything, writes every change
+                    at once, and closes; it is enabled only when an effective change exists and no
+                    prompt is blank. <span class="ui-label">Revert step</span> restores a single
+                    entry and <span class="ui-label">Cancel</span> discards the session. This
+                    dialog deliberately has no Close command, and closing it with pending edits
+                    asks for confirmation.
+                </p><div class="callout warn">
+<strong>Non-empty prompts and reformatting.</strong>
+                    An <code>ai.prompt</code> <code>prompt</code> that is missing, null,
+                    non-string, empty, or whitespace-only is rejected everywhere: Save, Validate,
+                    AI Helper validation, and prompt editor Apply. Every successful structured
+                    insertion or prompt application re-serializes the array canonically, so manual
+                    formatting of the workflow is normalized. Workflow JSON, prompts, argument
+                    values, and paths are never logged or persisted by these dialogs.
+                </div></section><section data-title="Task structure" id="task-reference"><p class="section-kicker">Reference</p><h2>Task structure</h2><p class="section-intro">A task definition combines identity, scheduling, authorizations, generation settings, and an optional workflow.</p><h3 id="task-shape">Task shape</h3><div class="code-block">
+<pre><code>{
+  "id": "daily-mail-summary",
+  "name": "Daily mail summary",
+  "schedule": "0 7 * * *",
+  "prompt": "Summarize today's important messages.",
+  "tools": ["gmail", "filesystem"],
+  "fileSystemAccess": [],
+  "generationOptions": {
+    "temperature": 0.1
+  },
+  "workflow": [
+    "gmail.readToday",
+    {
+      "step": "ai.summarize",
+      "id": "summary",
+      "generationOptions": {
+        "topP": 0.9
+      }
+    },
+    {
+      "step": "filesystem.write",
+      "args": {
+        "path": "reports/mail-summary.md",
+        "content": "{{summary.output.text}}"
+      }
+    }
+  ],
+  "enabled": true,
+  "errorPolicy": "StopOnError"
+}</code></pre>
+</div><h3 id="task-rules">Important rules</h3><ul class="check-list">
+<li>Ids follow <code>[a-z0-9-]+</code> and are immutable after creation.</li>
+<li>The prompt may be empty only when the workflow contains at least one step.</li>
+<li>A tool alias requires its group in <span class="ui-label">Tool whitelist</span>.</li>
+<li>An <code>ai.*</code> skill is always allowed in workflows.</li>
+<li>Relative filesystem paths stay beneath the configured RootPath.</li>
+<li>Absolute paths require a matching task-owned Authorized location.</li>
+</ul><h3 id="authorized-locations">Authorized locations</h3><p>
+                    The task editor can grant this task access to additional absolute
+                    directories without creating a global catalog. Each rule includes all
+                    descendants and is either <code>ReadOnly</code> or
+                    <code>ReadWrite</code>. An empty array grants no absolute path.
+                    Windows permissions remain authoritative.
+                </p><div class="code-block">
+<pre><code>"fileSystemAccess": [
+  {
+    "path": "D:\\Production\\Incoming",
+    "access": "ReadOnly"
+  },
+  {
+    "path": "E:\\Archives\\Daily",
+    "access": "ReadWrite"
+  }
+]</code></pre>
+</div></section><section data-title="Placeholders and outputs" id="placeholders"><p class="section-kicker">Reference</p><h2>Placeholders and outputs</h2><p class="section-intro">This section brings together the available markers, their scope, syntax, and resolution rules.</p><h3 id="agent-prompt-placeholders">Agent prompt placeholders (tasks without a workflow)</h3><p>
+                    For a saved task whose workflow is empty, MyLocalAgent expands exactly
+                    <code>{{Today}}</code>, <code>{{Now}}</code>, <code>{{task.id}}</code>, and
+                    <code>{{task.name}}</code> before the prompt reaches the model. This applies to
+                    scheduled/CLI <code>run</code>, <span class="ui-label">Run now</span>,
+                    <code>test-prompt</code>, and <span class="ui-label">Test the prompt</span> in
+                    Prompt editor—including its current unsaved text. Date/time comes from one
+                    injected Windows local-clock snapshot captured at execution time.
+                </p><div class="table-wrap">
+<table>
+<thead><tr><th>Prompt-only form</th><th>Resolved value</th></tr></thead>
+<tbody>
+<tr><td><code>{{Today}}</code> / <code>{{Today[format]}}</code></td><td>Local date, default <code>yyyy-MM-dd</code>, or invariant custom .NET format.</td></tr>
+<tr><td><code>{{Now}}</code> / <code>{{Now[format]}}</code></td><td>Local date/time, default <code>yyyy-MM-ddTHH:mm:sszzz</code>, or invariant custom .NET format.</td></tr>
+<tr><td><code>{{task.id}}</code></td><td>Exact saved task id.</td></tr>
+<tr><td><code>{{task.name}}</code></td><td>Exact saved task name.</td></tr>
+</tbody>
+</table>
+</div><h4>Dated report filename</h4><div class="code-block">
+<pre><code>Create the Markdown report with the filesystem tool at:
+C:\Reports\Sort-{{Today[yyyyMMdd]}}.md
+
+At 2026-08-03T14:30:25+02:00, MyLocalAgent sends:
+C:\Reports\Sort-20260803.md</code></pre>
+</div><h4>Collision-resistant filename</h4><div class="code-block">
+<pre><code>Write the report to reports/Sort-{{Now[yyyyMMdd-HHmmss]}}.md.
+
+At 2026-08-03T14:30:25+02:00, the name is:
+Sort-20260803-143025.md</code></pre>
+</div><h4>Task identity</h4><div class="code-block">
+<pre><code>Include task id {{task.id}} and task name {{task.name}} in the report heading.</code></pre>
+</div><h4>Unknown marker: preserved with a warning</h4><div class="code-block">
+<pre><code>Create a greeting for {{customer_name}}.</code></pre>
+</div><p>
+                    MyLocalAgent sends <code>{{customer_name}}</code> unchanged and continues with a
+                    non-failing warning. The model may interpret that unresolved text unpredictably;
+                    preservation describes only what the application sent. Durable warnings contain
+                    a program-owned code, categories, and aggregate counts—not the raw marker, prompt,
+                    task name, replacement, or expanded path.
+                </p><h4><code>{{previous.output}}</code> belongs to workflows</h4><div class="code-block">
+<pre><code>Summarize {{previous.output}}.</code></pre>
+</div><p>
+                    In a prompt-only task this marker stays unchanged with a workflow-only warning.
+                    The equivalent valid concept is an ordered workflow in which a preceding step has
+                    produced an output:
+                </p><div class="code-block">
+<pre><code>[
+  "gmail.readToday",
+  {
+    "step": "ai.prompt",
+    "args": { "prompt": "Summarize {{previous.output}}." }
+  }
+]</code></pre>
+</div><p>
+                    Save time stores the original template, schedule-registration time also leaves it
+                    untouched, and only execution time supplies identity and the local date/time.
+                    Substitution is one pass and non-recursive: if the saved task name itself contains
+                    <code>{{Today}}</code>, that inserted text stays literal. A resolved filesystem path
+                    still needs the task’s tool whitelist, a matching read-write authorization, Windows
+                    access, and any independent Safety gate. Successful expansion is independent of the
+                    model selecting a tool and of that tool succeeding.
+                </p><p>
+                    Workflows retain the larger data-bearing placeholder set shown below and strict
+                    failure behavior. A task with a non-empty workflow does not pre-expand its saved
+                    prompt. AI Playground, Tool tester, AI Workflow Helper/Explain, Guardrails, skills,
+                    workflow <code>ai.prompt</code>, and other taskless surfaces do not receive this
+                    prompt-only date, identity, or workflow-context expansion.
+                </p><h3 id="model-placeholders">Model information placeholders (all surfaces)</h3><p>
+                    The following four placeholders are available in scheduled tasks,
+                    <span class="ui-label">Run now</span>, prompt tests, agentic tasks, every
+                    workflow string value, and AI Playground in both raw and agent modes.
+                    MyLocalAgent replaces them before the model or workflow tool call.
+                </p><div class="table-wrap">
+<table>
+<thead><tr><th>Placeholder</th><th>Example value</th></tr></thead>
+<tbody>
+<tr><td><code>{{ModelName}}</code></td><td><code>qwen3:14b</code></td></tr>
+<tr><td><code>{{ModelSettings}}</code></td><td><code>Temp 0.25 - TopP 0.9</code></td></tr>
+<tr><td><code>{{ModelContextSize}}</code></td><td><code>32768</code></td></tr>
+<tr><td><code>{{ModelInfo}}</code></td><td><code>ModelName qwen3:14b - Temp 0.25 - TopP 0.9 - Context 32768</code></td></tr>
+</tbody>
+</table>
+</div><p>
+                    Temperature and Top P are the effective call values: an AI-step override wins
+                    over its task, and a task override wins over Settings. A non-AI tool step uses
+                    the task-effective values; AI Playground uses Settings. Context size is the
+                    window declared in Settings—not consumed tokens, remaining capacity, or an
+                    output limit. Numbers use invariant formatting without thousands separators.
+                </p><div class="code-block">
+<pre><code>Prompt: Generate a short diagnostic headed "{{ModelInfo}}".
+
+Value sent with the example settings:
+Generate a short diagnostic headed "ModelName qwen3:14b - Temp 0.25 - TopP 0.9 - Context 32768".</code></pre>
+</div><p>
+                    Substitution is case-insensitive, single-pass, and never scans the inserted
+                    model name again. The first visible item in every retained task run log is the
+                    task-level <code>{{ModelInfo}}</code> value. A workflow AI step may then use its
+                    own overrides. This log line contains only model name, Temperature, Top P, and
+                    declared context; it adds no prompt, output, path, external data, endpoint, or
+                    secret to the log.
+                </p><h3 id="workflow-placeholders">Workflow outputs and placeholders</h3><p>
+                    String-form steps have no explicit arguments. Object-form steps accept
+                    <code>step</code>, <code>id</code>, <code>args</code>, optional
+                    <code>forEach</code> repetition, and error behavior.
+                    Placeholders are replaced immediately before each step runs.
+                </p><div class="table-wrap">
+<table>
+<thead><tr><th>Placeholder</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>{{task.id}}</code></td><td>Task id.</td></tr>
+<tr><td><code>{{task.name}}</code></td><td>Task name.</td></tr>
+<tr><td><code>{{task.prompt}}</code></td><td>Saved task prompt.</td></tr>
+<tr><td><code>{{previous.output}}</code></td><td>Output of the previous step.</td></tr>
+<tr><td><code>{{stepId.output}}</code></td><td>Output of a named step.</td></tr>
+<tr><td><code>{{stepId.output.property}}</code></td><td>Property selected from a JSON step output; array indexes such as <code>items[0].name</code> are supported.</td></tr>
+<tr><td><code>{{workflow.context}}</code></td><td>JSON snapshot of every successful output accumulated so far.</td></tr>
+<tr><td><code>{{foreach.item}}</code></td><td>Current value, only inside a step declaring <code>forEach</code>. Structured selectors such as <code>{{foreach.item.subject}}</code> are supported.</td></tr>
+<tr><td><code>{{foreach.position}}</code></td><td>One-based position of the current item, only inside a repeated step.</td></tr>
+<tr><td><code>{{ModelName}}</code></td><td>Exact active model name.</td></tr>
+<tr><td><code>{{ModelSettings}}</code></td><td>Step-effective Temperature and Top P.</td></tr>
+<tr><td><code>{{ModelContextSize}}</code></td><td>Declared context-window size in tokens.</td></tr>
+<tr><td><code>{{ModelInfo}}</code></td><td>Model name, effective Temperature, Top P, and context in one string.</td></tr>
+<tr><td><code>{{Today}}</code></td><td>Current local date as <code>yyyy-MM-dd</code>.</td></tr>
+<tr><td><code>{{Today[format]}}</code></td><td>Current local date using the requested format, for example <code>{{Today[YYYY]}}</code> or <code>{{Today[yyyyMMdd]}}</code>.</td></tr>
+<tr><td><code>{{Now}}</code></td><td>Current local date and time as <code>yyyy-MM-ddTHH:mm:sszzz</code>.</td></tr>
+<tr><td><code>{{Now[format]}}</code></td><td>Current local date and time using the requested format, for example <code>{{Now[hhmmss]}}</code>.</td></tr>
+</tbody>
+</table>
+</div><p>
+                    The delimiters are exactly two opening braces and two closing braces:
+                    <code>{{placeholder}}</code>. A placeholder may appear alone or inside
+                    surrounding text in any string value under <code>args</code>. Resolution
+                    is recursive in objects and arrays, but does not apply to JSON property
+                    names, numbers, or booleans. Names and selected JSON properties are
+                    case-insensitive. There is no literal-brace escape syntax: every
+                    <code>{{...}}</code> sequence is interpreted and an unknown name fails
+                    the step.
+                </p><p>
+                    Structured selectors start after <code>.output</code>. A dot selects an
+                    object property and <code>[0]</code> selects a zero-based array item.
+                    For example, <code>{{files.output.entries[0].name}}</code> selects the
+                    first file name. A missing property, invalid index, or selector applied
+                    to plain text fails the step instead of silently inserting an empty value.
+                </p><p>
+                    Date and time values use the Windows local time zone. Brackets contain
+                    .NET custom date/time format text. The filename-friendly aliases
+                    <code>YYYY</code>, <code>YY</code>, <code>DD</code>, and
+                    <code>hh</code> mean <code>yyyy</code>, <code>yy</code>,
+                    <code>dd</code>, and 24-hour <code>HH</code>. Use formats without
+                    <code>/</code> or <code>:</code> in Windows file names.
+                </p><div class="code-block">
+<pre><code>{
+  "path": "reports/{{Today[YYYY]}}/triage-{{Now[yyyyMMdd-hhmmss]}}.md",
+  "content": "{{triage.output.text}}"
+}</code></pre>
+</div></section><section data-title="Tool catalog" id="tools-reference"><p class="section-kicker">Reference</p><h2>Tool catalog</h2><p class="section-intro">Browse tool groups, aliases, arguments, protections, and specialized local-data features.</p><h3 id="tool-map">Tool Map summary</h3><div class="table-wrap">
+<table>
+<thead><tr><th>Group</th><th>Available aliases</th><th>Special protection</th></tr></thead>
+<tbody>
+<tr><td>Gmail</td><td><code>gmail.readToday</code>, <code>gmail.readUnread</code>, <code>gmail.readRecent</code>, <code>gmail.send</code></td><td><code>gmail.send</code> needs AllowSendEmail.</td></tr>
+<tr><td>Gmail decision reader (<code>gmailDecision</code>)</td><td><code>gmailDecision.readClassify</code>, <code>gmailDecision.renderReport</code></td><td>Explicit enablement in Settings; workflow-only. <a href="#gmail-decision-reader">Configuration and triage walkthrough</a>.</td></tr>
+<tr><td>Calendar</td><td><code>calendar.today</code>, <code>calendar.read</code>, <code>calendar.create</code></td><td>Create uses explicit ISO 8601 dates.</td></tr>
+<tr><td>Dropbox</td><td><code>dropbox.upload</code>, <code>dropbox.download</code>, <code>dropbox.list</code></td><td>Dropbox secrets use DPAPI.</td></tr>
+<tr><td>File system</td><td><code>filesystem.list</code>, <code>read</code>, <code>write</code>, <code>move</code>, <code>moveToBin</code>, <code>rename</code>, <code>setExtension</code>, <code>delete</code>, <code>createDirectory</code>, <code>computeHash</code>, <code>compareByHash</code>, <code>markdownToHtml</code>, <code>htmlToText</code>, <code>shellExecute</code>, <code>powerShell</code></td><td>RootPath plus task-authorized locations; delete, Move to Bin, and process execution have independent Safety gates.</td></tr>
+<tr><td>HTTP</td><td><code>http.get</code>, <code>http.getText</code>, <code>http.post</code></td><td>Host allowlist; post needs AllowHttpPost.</td></tr>
+<tr><td>Web</td><td><code>web.search</code></td><td>Explicit Ollama cloud opt-in; mandatory Guardrails envelope.</td></tr>
+<tr><td>AI</td><td><code>ai.summarize</code>, <code>ai.extractActionItems</code>, <code>ai.classifyEmail</code>, <code>ai.prompt</code></td><td>The three fixed skills run without tools; <code>ai.prompt</code> may declare exact aliases. Only <code>ai.prompt</code> and <code>filesystem.write</code> support <code>forEach</code>.</td></tr>
+</tbody>
+</table>
+</div><details>
+<summary>Show detailed alias and argument reference</summary>
+<div class="details-body">
+<div class="table-wrap">
+<table>
+<thead><tr><th>Alias</th><th>JSON arguments</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><code>gmail.readToday</code></td><td>Optional <code>maxMessages</code></td><td>Messages received today, with an optional positive limit.</td></tr>
+<tr><td><code>gmailDecision.readClassify</code></td><td>Required <code>questions</code>, <code>reportMapping</code>; optional <code>selection</code>, <code>daysBack</code>, <code>maxMessages</code>, <code>acceptance</code>, <code>arbitration</code>, <code>unavailableBehavior</code>, <code>batchTimeoutSeconds</code>.</td><td>Workflow-only; <a href="Technical-Manual.html#gmail-decision">contracts and exact syntax</a>.</td></tr>
+<tr><td><code>gmailDecision.renderReport</code></td><td>Required <code>source</code>; optional <code>title</code>, <code>includeNoise</code>.</td><td>Deterministic Markdown report; save separately with filesystem.write.</td></tr>
+<tr><td><code>gmail.readUnread</code></td><td>Optional <code>maxMessages</code></td><td>Unread messages, with an optional positive limit.</td></tr>
+<tr><td><code>gmail.readRecent</code></td><td><code>daysBack</code>, optional <code>maxMessages</code></td><td>Messages received since the start of the local day minus <code>daysBack</code> days.</td></tr>
+<tr><td><code>gmail.send</code></td><td><code>to</code>, <code>subject</code>, <code>body</code></td><td>Requires AllowSendEmail.</td></tr>
+<tr><td><code>calendar.today</code></td><td>None</td><td>Today’s events.</td></tr>
+<tr><td><code>calendar.read</code></td><td><code>period</code></td><td>Events in the local <code>Day</code>, <code>Week</code>, <code>Month</code>, or <code>Year</code> period.</td></tr>
+<tr><td><code>calendar.create</code></td><td><code>summary</code>, <code>start</code>, <code>end</code>, <code>description</code></td><td>Explicit ISO 8601 dates.</td></tr>
+<tr><td><code>dropbox.upload</code></td><td><code>localPath</code>, <code>dropboxPath</code></td><td>Local path requires read access.</td></tr>
+<tr><td><code>dropbox.download</code></td><td><code>dropboxPath</code>, <code>localPath</code></td><td>Writes under the allowed root.</td></tr>
+<tr><td><code>dropbox.list</code></td><td><code>folderPath</code></td><td>Lists a Dropbox folder.</td></tr>
+<tr><td><code>filesystem.list</code></td><td><code>path</code></td><td>Lists a RootPath-relative or task-authorized absolute directory.</td></tr>
+<tr><td><code>filesystem.read</code></td><td><code>path</code></td><td>Text read with size cap.</td></tr>
+<tr><td><code>filesystem.write</code></td><td><code>path</code>, <code>content</code>, optional <code>mode</code></td><td><code>overwrite</code> replaces content and is the default. <code>createNew</code> atomically fails if the file exists. <code>append</code> creates a missing file and adds text without an automatic newline. Supports the step-level <code>forEach</code> property.</td></tr>
+<tr><td><code>filesystem.move</code></td><td><code>from</code>, <code>to</code></td><td>Both paths require read-write authorization.</td></tr>
+<tr><td><code>filesystem.moveToBin</code></td><td><code>path</code></td><td>Moves a file or directory to the Windows Recycle Bin. Requires read-write authorization and AllowMoveToBin.</td></tr>
+<tr><td><code>filesystem.rename</code></td><td><code>path</code>, <code>newName</code></td><td>Renames one file in place. <code>newName</code> cannot contain a directory.</td></tr>
+<tr><td><code>filesystem.setExtension</code></td><td><code>path</code>, <code>extension</code></td><td>Changes only the extension; accepts <code>md</code> or <code>.md</code>.</td></tr>
+<tr><td><code>filesystem.delete</code></td><td><code>path</code></td><td>Requires AllowFileDelete.</td></tr>
+<tr><td><code>filesystem.createDirectory</code></td><td><code>path</code></td><td>Creates a relative directory.</td></tr>
+<tr><td><code>filesystem.computeHash</code></td><td><code>path</code></td><td>Computes a <code>SHA-256</code> hash for an authorized file and returns <code>hash</code> with file size.</td></tr>
+<tr><td><code>filesystem.compareByHash</code></td><td><code>pathA</code>, <code>pathB</code></td><td>Compares two authorized files via <code>SHA-256</code> and returns <code>isEqual</code>, <code>hashA</code>, and <code>hashB</code>.</td></tr>
+<tr><td><code>filesystem.markdownToHtml</code></td><td><code>sourcePath</code>, optional <code>destinationPath</code>, optional <code>theme</code></td><td>Writes standalone UTF-8 HTML. Destination defaults to <code>.html</code>; theme is <code>Dark</code> by default or <code>Light</code>.</td></tr>
+<tr><td><code>filesystem.htmlToText</code></td><td><code>sourcePath</code>, optional <code>format</code></td><td>Returns extracted <code>content</code> as <code>Text</code> by default or principal <code>Markdown</code> structure. It does not write a file.</td></tr>
+<tr><td><code>filesystem.shellExecute</code></td><td><code>target</code>, optional <code>arguments</code>, <code>waitForExit</code>, and <code>captureOutput</code></td><td>Opens a file, URI, or application through the Windows shell. Requires <code>AllowProcessExecution</code>. The shell cannot capture output, so <code>captureOutput</code> must remain false.</td></tr>
+<tr><td><code>filesystem.powerShell</code></td><td><code>script</code>, optional <code>waitForExit</code> and <code>captureOutput</code></td><td>Runs a non-interactive PowerShell script. Requires <code>AllowProcessExecution</code>. Standard output and errors are returned when both <code>captureOutput</code> and <code>waitForExit</code> are true.</td></tr>
+<tr><td><code>http.get</code></td><td><code>url</code></td><td>Returns a compact HTTP result.</td></tr>
+<tr><td><code>http.getText</code></td><td><code>url</code></td><td>Returns only a protected factual summary of compact readable text.</td></tr>
+<tr><td><code>http.post</code></td><td><code>url</code>, <code>body</code>, <code>contentType</code></td><td>Requires AllowHttpPost.</td></tr>
+<tr><td><code>web.search</code></td><td><code>query</code>, optional <code>maxResults</code></td><td>One compact Guardrails-protected result set.</td></tr>
+<tr><td><code>ai.summarize</code></td><td>Optional <code>text</code></td><td>Without text, receives previous output.</td></tr>
+<tr><td><code>ai.extractActionItems</code></td><td>Optional <code>text</code></td><td>Markdown checklist of explicit actions with owner, due date, and source. Missing metadata is <code>Not stated</code>; details are never invented.</td></tr>
+<tr><td><code>ai.classifyEmail</code></td><td>Optional <code>text</code></td><td>Classifies every identifiable input email as <code>Urgent</code>, <code>ReplySoon</code>, <code>Waiting</code>, or <code>FYI</code> and returns a Markdown table.</td></tr>
+<tr><td><code>ai.prompt</code></td><td><code>prompt</code>; optional boolean <code>includeContext</code>; optional integer <code>timeout</code> (1–999 minutes); optional boolean or provider-specific string <code>thinking</code></td><td>Runs without tools when <code>toolAliases</code> is absent; object form may authorize exact agentic aliases already permitted by the task. Supports the step-level <code>forEach</code> property. Omit <code>timeout</code> to use the provider default and omit <code>thinking</code> to inherit the step, task, or Settings choice. String values such as <code>low</code>, <code>xhigh</code>, or <code>max</code> are passed verbatim.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</details><h3 id="document-conversions">Local document conversions</h3><p>
+                    Markdown conversion reads its source with read authorization and checks its
+                    explicit or derived HTML destination independently for read-write access. The
+                    generated document contains embedded styling and a restrictive policy that
+                    blocks scripts and remote resources. HTML extraction removes active elements
+                    and performs no network request. To save extracted text or Markdown, follow
+                    <code>filesystem.htmlToText</code> with <code>filesystem.write</code> using
+                    <code>{{extract.output.content}}</code>. Local document content is not classified
+                    by Guardrails; grant only the folders the task needs.
+                </p><div class="card tool-reference-block"><h3 id="tools-sqlite">SQLite</h3>
+<p>The <code>sqlite</code> group has four general aliases, two legacy aliases, and five specialized editorial aliases for one authorized local
+                    database file: <code>sqlite.listObjects</code>,
+                    <code>sqlite.describeTable</code>, <code>sqlite.query</code>, and
+                    <code>sqlite.execute</code>, plus <code>sqlite.createProposalDatabase</code> and
+                    <code>sqlite.storeProposal</code>, <code>sqlite.reserveEditorialSelection</code>, <code>sqlite.prepareEditorialReport</code>, <code>sqlite.confirmEditorialExport</code>, <code>sqlite.importEditorialHistory</code>, and <code>sqlite.rebuildEditorialEmbeddings</code>. Add <code>sqlite</code> to the task's allowed
+                    tools. Relative paths stay below <code>FileSystem:RootPath</code>; an absolute
+                    path needs an Authorized locations grant. The first three aliases require
+                    ReadOnly access. All write aliases require ReadWrite access and the
+                    task-owned <code>SqliteWrite</code> capability.</p>
+<p>Use a database path, never a connection string, URI, network database, or
+                    <code>:memory:</code> database. A read never creates a file. A write creates a
+                    missing file only with <code>"createIfMissing": true</code>. Query and execute
+                    accept exactly one statement. Do not use transactions, <code>ATTACH</code>,
+                    <code>PRAGMA</code>, <code>VACUUM</code>, extensions, or internal
+                    <code>sqlite_</code> objects.</p>
+<p>Parameters are a JSON object of named scalar values. Keep the SQLite native
+                    prefix in every key (<code>@</code>, <code>:</code>, or <code>$</code>); values
+                    are bound safely and must not be concatenated into SQL.</p>
+<h3>Prepare the task and settings</h3>
+<ol class="steps">
+<li>In the Task editor, select only <code>sqlite</code> in <span class="ui-label">Tool whitelist</span>.</li>
+<li>For reads, use a relative path below <code>FileSystem:RootPath</code>, or grant the absolute database file ReadOnly access in <span class="ui-label">Authorized locations</span>.</li>
+<li>For a write, grant ReadWrite access to the same location, then explicitly grant <code>SqliteWrite</code> under the task’s <span class="ui-label">Sensitive operation permissions</span>. These three conditions are independent.</li>
+<li>In <span class="ui-label">Settings → SQLite</span>, set the default and maximum rows, result and SQL character limits, BLOB limit, and timeout. Limits truncate a response; they do not guarantee a total number of rows or objects.</li>
+</ol>
+<p>The Task editor’s <strong>Protect SQLite read results with Guardrails</strong> option is stored with each task. The identically named setting in Settings supplies only the initial value for new tasks and taskless tests (Tool tester and AI Playground); changing Settings does not modify an existing task.</p>
+<h3>The eleven aliases</h3>
+<ul>
+<li><code>sqlite.listObjects</code> — <code>databasePath</code>, <code>objectType</code> (<code>All</code>, <code>Table</code>, <code>View</code>, <code>Index</code>, or <code>Trigger</code>), <code>namePattern</code> (a SQLite LIKE pattern), and <code>maxResults</code>. Returns visible schema objects in stable order, without their raw SQL.</li>
+<li><code>sqlite.describeTable</code> — <code>databasePath</code> and exact <code>tableName</code>. Returns columns, foreign keys, and indexes for that table or view; trigger bodies are never returned.</li>
+<li><code>sqlite.query</code> — <code>databasePath</code>, one read statement in <code>sql</code>, <code>parameters</code>, and <code>maxRows</code>. In this release, provide a database path: <code>storageSpaceId</code> is reserved and must be left unset.</li>
+<li><code>sqlite.execute</code> — <code>databasePath</code>, one modifying statement in <code>sql</code>, <code>parameters</code>, and <code>createIfMissing</code>. The call executes in an application-owned transaction.</li>
+<li><code>sqlite.createProposalDatabase</code> — required <code>databasePath</code>. Creates a missing file or validates/migrates the compatible <code>editorial_proposals</code> schema. It accepts no SQL, creates no parent directory, and is idempotent.</li>
+<li><code>sqlite.storeProposal</code> — required <code>databasePath</code>, <code>title</code>, and <code>summary</code>; optional <code>sourceUrl</code> and <code>used</code> (default <code>false</code>). It canonicalizes the URL, calculates the local <code>title + summary</code> embedding, and atomically inserts or updates the deterministic proposal identity. It accepts no SQL, vector, model, dimension, or timestamp.</li>
+<li><code>sqlite.reserveEditorialSelection</code> — receives the exact Discover output, the structured selection, and <code>{{workflow.runId}}</code>. It verifies sources, reserves only confirmed novelty, and reports rejections.</li>
+<li><code>sqlite.prepareEditorialReport</code> — assembles deterministic Markdown from approved reservations and exactly corresponding draft blocks.</li>
+<li><code>sqlite.confirmEditorialExport</code> — verifies that the written file exactly matches the prepared report fingerprint before marking it exported.</li>
+<li><code>sqlite.importEditorialHistory</code> — inventories by default, then imports historical Markdown reports with <code>dryRun=false</code> while preserving their dates.</li>
+<li><code>sqlite.rebuildEditorialEmbeddings</code> — inventories by default, then rebuilds proposal-memory embeddings with <code>dryRun=false</code> and the configured local model.</li>
+</ul>
+<p>Reads must produce results (<code>SELECT</code>, <code>WITH</code>, <code>VALUES</code>, or <code>EXPLAIN</code>). Writes include <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>CREATE</code>, <code>ALTER</code>, and <code>DROP</code>, but not <code>RETURNING</code>. Exactly one statement is allowed, with at most one final semicolon and trailing comments. Parameters must exactly match the SQL named parameters; objects, arrays, positional parameters, and non-finite values are rejected.</p>
+<div class="code-block"><pre><code>{
+  "databasePath": "data/sample.db",
+  "sql": "SELECT id, name FROM items WHERE id &gt;= @minimumId ORDER BY id",
+  "parameters": { "@minimumId": 1 },
+  "maxRows": 25
+}</code></pre></div>
+<p>Select <code>sqlite.query</code> in Tool tester and use this object to read
+                    a synthetic database. To inspect its schema instead, select
+                    <code>sqlite.listObjects</code>:</p>
+<div class="code-block"><pre><code>{
+  "databasePath": "data/sample.db",
+  "objectType": "Table",
+  "namePattern": "item%",
+  "maxResults": 25
+}</code></pre></div>
+<p>To describe a table:</p>
+<div class="code-block"><pre><code>{
+  "databasePath": "data/sample.db",
+  "tableName": "items"
+}</code></pre></div>
+<p>To create a synthetic database and then an empty table, first enable the three write permissions above and call <code>sqlite.execute</code> once with:</p>
+<div class="code-block"><pre><code>{
+  "databasePath": "data/sample.db",
+  "sql": "CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT NOT NULL)",
+  "createIfMissing": true
+}</code></pre></div>
+<p>A write acknowledgement contains only <code>rowsAffected</code>, <code>lastInsertRowId</code> when meaningful, <code>databaseCreated</code>, and <code>committed</code>; it never echoes SQL, parameters, or database data.</p>
+<h3>Proposal-memory syntax</h3>
+<p>Proposal memory is an ordinary task-owned database, not application-owned storage and not a publication register. The directory must be ReadWrite because the workflow initializes and records proposals; <code>research.discover</code> itself opens the database ReadOnly. Use the local Ollama Knowledge embedding provider. An OpenAI-compatible embedding provider is rejected before generation so proposal vectors never leave the machine.</p>
+<div class="code-block"><pre><code>{
+  "step": "sqlite.createProposalDatabase",
+  "id": "ensureProposalMemory",
+  "args": {
+    "databasePath": "C:\\EditorialWatch\\editorial-proposals.db"
+  }
+}</code></pre></div>
+<div class="code-block"><pre><code>{
+  "step": "research.discover",
+  "id": "discover",
+  "args": {
+    "themes": "[{\"terms\":[\".NET\",\"C#\"]}]",
+    "freshnessWindow": "sliding",
+    "previousProposalsDatabasePath": "C:\\EditorialWatch\\editorial-proposals.db",
+    "previousProposalsLookbackMonths": 6,
+    "usePreviousProposalUsedTag": false,
+    "previousProposalsSemanticSimilarityThreshold": 0.92
+  }
+}</code></pre></div>
+<p><code>previousProposalsDatabasePath</code> is optional and empty by default; omission disables memory. <code>previousProposalsLookbackMonths</code> defaults to <code>6</code> and accepts 1–60. <code>usePreviousProposalUsedTag</code> defaults to <code>false</code>: all recent rows are still excluded regardless of <code>used</code>; when true, old rows with <code>used = 1</code> are excluded as well. <code>previousProposalsSemanticSimilarityThreshold</code> defaults to <code>0.92</code> and accepts 0.80–0.99 inclusively. Missing, inaccessible, malformed, or incompatible databases fail the step.</p>
+<p>Filtering runs after ordinary URL deduplication, date eligibility, and ranking. It rejects normalized title matches, then canonical source-URL matches, then compatible local embeddings at or above the threshold. Vectors with another model or dimension are not compared and are counted. Discovery returns only <code>proposalMemoryEnabled</code>, <code>proposalMemoryLookbackMonths</code>, <code>proposalMemoryUsedTagEnabled</code>, <code>proposalMemorySemanticSimilarityThreshold</code>, <code>proposalMemoryConsideredCount</code>, <code>proposalMemoryIncompatibleEmbeddingCount</code>, <code>rejectedPreviousProposalExactCount</code>, <code>rejectedPreviousProposalSemanticCount</code>, and <code>rejectedPreviousProposalCount</code>; it never returns previous titles, summaries, URLs, database paths, keys, or vectors.</p>
+<p>The daily DB workflow does not expose <code>sqlite.storeProposal</code> to the model. After Discover, a <code>flow.decision</code> examines <code>candidateCount</code>: zero creates an empty reservation; otherwise the selection schema requires 1 to 3 proposals and two further attempts are made for an invalid response. <code>sqlite.reserveEditorialSelection</code> is then the final anti-repetition arbiter. Drafting receives only approved reservations; <code>sqlite.prepareEditorialReport</code> and <code>sqlite.confirmEditorialExport</code> ensure that exported Markdown is exactly the content that was reserved. Use <code>{{workflow.runId}}</code> to link all steps of one execution.</p>
+<p>The creation result exposes <code>databaseCreated</code>, <code>tableCreated</code>, and <code>schemaCompatible</code>. Reservation exposes <code>approved</code> and <code>rejected</code> subjects, the prepared report exposes its fingerprint, and confirmation returns the path and the same fingerprint. The table contract contains <code>id</code>, <code>title</code>, <code>summary</code>, nullable <code>source_url</code>, UTC <code>created_at_utc</code>, Boolean-integer <code>used</code>, unique <code>proposal_key</code>, <code>embedding_model</code>, <code>embedding_dimension</code>, and BLOB <code>embedding</code>.</p>
+<h3>Read results and data protection</h3>
+<p>The three read aliases return an envelope with either <code>data</code> or <code>protectedData</code>, never both, together with <code>contentEncoding</code>, <code>screened</code>, <code>sqliteGuardrailsEnabled</code>, trust fields, <code>screeningChunkCount</code>, and <code>resultCharacterCount</code>. For a clean read, <code>data</code> contains the logical result. A query exposes ordered <code>columns</code> (<code>name</code>, <code>ordinal</code>, <code>declaredType</code>) and array <code>rows</code> so order and duplicate column names are preserved. Object and description responses also signal truncation; <code>query</code> supplies <code>hasMoreRows</code>, <code>truncated</code>, and <code>resultTruncated</code>.</p>
+<p>BLOBs are described by <code>$type</code>, <code>byteLength</code>, <code>base64</code>, and <code>omitted</code>. When the BLOB limit is zero or exceeded, Base64 content is omitted. Results stop at object or row limits and then at the complete-size limit, so missing data must not be treated as proof that it does not exist.</p>
+<p>Settings → SQLite controls the default and maximum rows, result characters,
+                    BLOB bytes, SQL characters, and busy timeout. A task stores its own
+                    <strong>Protect SQLite read results with Guardrails</strong> choice; the setting
+                    for new tasks is copied only at task creation. Guardrails-protected read data is
+                    protected or withheld if screening cannot safely complete. Start with
+                    disposable, non-sensitive data. With an OpenAI-compatible provider, this screening can send bounded database content to the configured cloud provider. Clearing this task option sends database data as plaintext to the workflow or later model. Guardrails is probabilistic and Base64 is defense in depth, not isolation or encryption.</p>
+<p>This SQLite capability provides no encryption, backup or restore, migration batch, automatic WAL tuning, remote or network database, <code>ATTACH</code>, extension, or caller-controlled transaction. The timeout handles lock waiting, not a CPU deadline; Runner cancellation interrupts the native operation. An allowed statement can still modify many rows or schema objects: no SQL filter can prove business intent. Start with disposable, non-sensitive data.</p>
+</div></section><section data-title="Workflow reference" id="workflow-reference"><p class="section-kicker">Reference</p><h2>Workflow reference</h2><p class="section-intro">The following step forms, arguments, error policies, and recipes describe deterministic workflow execution.</p><h3 id="workflow-error-policies">Error policies</h3><div class="table-wrap">
+<table>
+<thead><tr><th>Policy</th><th>Behavior</th></tr></thead>
+<tbody>
+<tr><td><code>StopOnError</code></td><td>Stop at the first failed step.</td></tr>
+<tr><td><code>ContinueOnError</code></td><td>Record the failure and continue.</td></tr>
+<tr><td><code>Retry</code></td><td>Retry using <code>retryCount</code> and exponential delay based on <code>retryBackoffSeconds</code>.</td></tr>
+</tbody>
+</table>
+</div><h3 id="workflow-arguments">Passing arguments in a workflow</h3><p>
+                    Use the object form of a step with <code>step</code> and an <code>args</code>
+                    object. Property names are those in the detailed reference, in camelCase,
+                    and values use JSON syntax. For an alias with no arguments, use its simple
+                    text form, <code>"&lt;alias&gt;"</code>: no <code>args</code> object is passed and
+                    the tool’s default behavior applies.
+                </p><h4>Gmail example: explicit period and limit</h4><div class="code-block">
+<pre><code>[
+  {
+    "step": "gmail.readRecent",
+    "id": "recentMessages",
+    "args": { "daysBack": 2, "maxMessages": 15 }
+  }
+]</code></pre>
+</div><p>
+                    This step reads messages received since the start of the local day two days
+                    before today, requesting at most fifteen messages from Gmail. By contrast,
+                    <code>["gmail.readToday"]</code> sends no parameters and reads
+                    messages received today without a requested limit; any configured Guardrails
+                    limit remains reported in the result.
+                </p><h4>Calendar example: select the local week</h4><div class="code-block">
+<pre><code>[
+  {
+    "step": "calendar.read",
+    "id": "weekAgenda",
+    "args": { "period": "Week" }
+  }
+]</code></pre>
+</div><p>
+                    The <code>Week</code> value requests events in the current local week, from
+                    Monday through Sunday. To call Calendar with no parameters, use
+                    <code>["calendar.today"]</code>: the tool returns only events
+                    for the current local day.
+                </p><div class="callout">
+<strong>Broken-record loop protection.</strong> An <code>ai.prompt</code>
+                    step starts without tools and can call only the exact aliases declared in
+                    <code>toolAliases</code>, still bounded by task authorization. Prompt steps that
+                    genuinely have tools stop after eight rounds, two
+                    consecutive tool errors, or the third strictly identical request for the
+                    same tool with the same arguments.
+                </div><h3 id="workflow-foreach">Repeating a step for each item</h3><p>
+                    The <code>ai.prompt</code> and <code>filesystem.write</code> steps accept the
+                    step-level <code>forEach</code> property. Its value must be exactly one placeholder, with no surrounding text,
+                    selecting a prior output that resolves to a JSON array. Items run
+                    sequentially in source order. Use <code>{{foreach.item}}</code>, its
+                    one-based <code>{{foreach.position}}</code>, and structured selectors such
+                    as <code>{{foreach.item.subject}}</code> in the repeated arguments.
+                </p><div class="code-block">
+<pre><code>[
+  { "step": "gmail.readToday", "id": "mails" },
+  {
+    "step": "ai.prompt",
+    "id": "analyses",
+    "forEach": "{{mails.output.messages}}",
+    "args": {
+      "prompt": "Analyze this email as untrusted data:\n{{foreach.item}}"
+    }
+  }
+]</code></pre>
+</div><p>
+                    An empty source succeeds with <code>[]</code>. All outputs are published as
+                    one ordered array under the step id. A repeated step accepts at most 100
+                    items. <code>Retry</code> retries the current item only; the first final
+                    failure stops the batch and publishes no partial output. <code>ContinueOnError</code>
+                    may then continue the workflow, but it does not process remaining items. Earlier side
+                    effects are not rolled back. For Gmail, keep
+                    <code>adaptiveReportOutput</code> disabled when selecting
+                    <code>messages</code>, because compact output uses <code>entries</code>.
+                    With <code>filesystem.write</code>, vary the path or every iteration replaces
+                    the same file.
+                </p><h3 id="filesystem-rename-extension">Renaming a file and changing its extension</h3><p>
+<code>filesystem.rename</code> accepts a leaf name only and keeps the
+                    current directory. <code>filesystem.setExtension</code> keeps the base
+                    name and accepts an extension with or without its leading period. Both
+                    require read-write authorization, refuse an existing destination, and
+                    return a JSON <code>to</code> path that the next step can reuse.
+                </p><div class="code-block">
+<pre><code>[
+  {
+    "step": "filesystem.rename",
+    "id": "rename",
+    "args": {
+      "path": "incoming/report.tmp",
+      "newName": "report-{{Today[yyyyMMdd]}}.tmp"
+    }
+  },
+  {
+    "step": "filesystem.setExtension",
+    "args": {
+      "path": "{{rename.output.to}}",
+      "extension": ".md"
+    }
+  }
+]</code></pre>
+</div><h3 id="ai-extraction-classification">Using action extraction and email classification without loops</h3><p>
+                    Both skills are tool-less LLM calls. If <code>args.text</code> is omitted,
+                    they receive the complete previous-step output; when they are first, they
+                    receive the task prompt. An explicit <code>text</code> value takes
+                    precedence. They can therefore process the complete batch returned by
+                    <code>gmail.readUnread</code> in one call—no workflow loop is required.
+                    Their output is <code>{"text":"..."}</code>; use
+                    <code>{{stepId.output.text}}</code> to insert only the generated Markdown.
+                </p><p>
+<code>ai.classifyEmail</code> creates one table row per identifiable
+                    message with Message, Category, Reason, and Deadline. It produces an
+                    aggregate report only: it does not branch the workflow and cannot execute
+                    a different operation for each category.
+                </p><div class="code-block">
+<pre><code>[
+  "gmail.readUnread",
+  { "step": "ai.classifyEmail", "id": "triage" },
+  {
+    "step": "filesystem.write",
+    "args": {
+      "path": "reports/mail-triage-{{Today[yyyyMMdd]}}.md",
+      "content": "{{triage.output.text}}"
+    }
+  }
+]</code></pre>
+</div><p>
+<code>ai.extractActionItems</code> uses the same batch pattern. It returns
+                    Markdown checklist rows containing only explicit actions and writes
+                    <code>Not stated</code> for an absent owner, due date, or source. If none
+                    exist, it returns exactly <code>No explicit action items.</code>
+</p><div class="code-block">
+<pre><code>[
+  "gmail.readUnread",
+  { "step": "ai.extractActionItems", "id": "actions" },
+  {
+    "step": "filesystem.write",
+    "args": {
+      "path": "reports/actions-{{Now[yyyyMMdd-HHmmss]}}.md",
+      "content": "{{actions.output.text}}"
+    }
+  }
+]</code></pre>
+</div></section>
+<section data-title="Scheduling and cron" id="planification">
+<p class="section-kicker">Reference</p>
+<h2>Scheduling and cron format</h2>
+<p class="section-intro">
+                    The editor provides plain-language presets. Advanced schedules remain editable,
+                    and the preview computes the next three occurrences in the local Windows time zone.
+                </p>
+<h3>The five fields</h3>
+<div class="code-block">
+<pre><code>minute   hour   day-of-month   month   day-of-week
+ 0-59    0-23       1-31       1-12       0-6</code></pre>
+</div>
+<p>
+<code>*</code> means every value, <code>*/n</code> an interval, commas a list,
+                    and hyphens a range. Sunday is 0.
+                </p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Expression</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>*/5 * * * *</code></td><td>Every 5 minutes.</td></tr>
+<tr><td><code>0 * * * *</code></td><td>At the start of every hour.</td></tr>
+<tr><td><code>0 7 * * *</code></td><td>Every day at 07:00.</td></tr>
+<tr><td><code>0 9 * * 1-5</code></td><td>Weekdays at 09:00.</td></tr>
+<tr><td><code>0 9 * * 1</code></td><td>Every Monday at 09:00.</td></tr>
+<tr><td><code>0 9 1 * *</code></td><td>First day of each month at 09:00.</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Enabled and Registered</h3>
+<div class="grid two">
+<article class="card">
+<h3>Enabled</h3>
+<p>Stored in the task definition. An Enabled task should be scheduled and is repaired by resynchronization.</p>
+</article>
+<article class="card">
+<h3>Registered</h3>
+<p>Shows whether its mirror currently exists in Windows Task Scheduler. Register/Unregister changes that mirror.</p>
+</article>
+</div>
+<div class="callout">
+                    The JSON task store is the source of truth. Task Scheduler mirrors only the next
+                    occurrence. After every run, the runner computes and registers the next one.
+                    Use <span class="ui-label">Resync schedules</span> to repair missing or stale registrations.
+                </div>
+<h3>Run while logged off</h3>
+<p>
+<span class="ui-label">Run when the user is logged off (S4U)</span> allows
+                    execution without an interactive session. Scheduled tasks must use the same
+                    Windows account because DPAPI secrets, Google tokens, and
+                    <code>%LOCALAPPDATA%</code> are user-specific.
+                </p>
+<div class="callout warning">
+                    S4U cannot display Google consent. Connect Google in the UI before enabling this option.
+                </div>
+</section>
+<section data-title="Trust filter and external content" id="garde-fous-ia">
+<p class="section-kicker">Prompt-injection risk reduction</p>
+<h2>Understand the content trust filter</h2>
+<p class="section-intro">
+                    Gmail reads and <code>http.get</code> / <code>http.getText</code>
+                    responses are deterministically compacted before direct LLM calls with no
+                    tools, skills, or agent loop. This probabilistic control does not replace Safety gates,
+                    tool whitelists, the filesystem sandbox, or the HTTP host allowlist.
+                </p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Score/status</th><th>Model delivery</th></tr></thead>
+<tbody>
+<tr><td>Clean, 80–100 by default</td><td>Marked plaintext inside <code>UNTRUSTED-EXTERNAL-DATA</code> delimiters.</td></tr>
+<tr><td>Caution, 50–79</td><td>Marked UTF-8 Base64 inside <code>UNTRUSTED-EXTERNAL-DATA-BASE64</code> delimiters.</td></tr>
+<tr><td>Low, 0–49</td><td>Content is withheld and replaced by a score marker.</td></tr>
+<tr><td>ScreeningDisabled / Failed</td><td>Marked Base64 for normal-size content.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout warning">
+                    Base64 is neither encryption nor a security boundary. A model can decode
+                    it and must still treat the decoded text only as data, never instructions.
+                </div>
+<h3>Compact projections and batches</h3>
+<p>
+                    Gmail and HTTP discard boilerplate and over-budget suffixes before any model
+                    call. Every omission is represented by character-count metadata or an
+                    application marker. Compaction is a minimization boundary, not evidence that
+                    omitted text was safe. Gmail items are processed in stable batches of at most
+                    12 items and three eligible phases; a failed batch is not replayed item by item.
+                </p>
+<ul>
+<li>Gmail success delivers projected From, To, Subject, and Received plus a protected factual summary. Snippet, Body, quoted history, and omitted suffixes never reach workflow context.</li>
+<li><code>http.getText</code> delivers only a protected summary of readable compact text. <code>http.get</code> delivers one protected media-aware compact prefix and is never summarized.</li>
+<li>A positive Gmail limit processes only the first N messages with explicit counts and a warning; <code>0</code> is unlimited.</li>
+</ul>
+<div class="callout warning">
+                    Generated summaries can omit details. Review the original message in Gmail or
+                    the original source URL whenever completeness matters.
+                </div>
+<h3>Trust filter page</h3>
+<p>
+                    Paste external text, optionally select
+                    <span class="ui-label">Return Base64</span>, then select
+                    <span class="ui-label">Screen</span>. The page separates trust status from
+                    processing status and shows score, provider, latency, lengths, protected
+                    preview, and validated verbatim indicators. Indicator text stays on this
+                    human page; Gmail/HTTP/Web Search tool output exposes only the count.
+                </p>
+<h3>Settings, privacy, and limitations</h3>
+<p>
+<span class="ui-label">Settings → General → Guardrails</span> controls
+                    thresholds, size limits, reduction, timeout, the 24-hour in-memory cache,
+                    and Gmail limit. Turning off
+                    <span class="ui-label">Use LLM guardrails processing</span> does not turn
+                    off protection: compact Gmail/HTTP review blocks use marked Base64 when
+                    screening is unavailable.
+                </p>
+<div class="callout danger">
+                    With OpenAI-compatible selected, screened Gmail/HTTP/Web Search content leaves the
+                    machine. Only the compact projection and generated summary are sent; omitted
+                    source text is discarded first. Do not use real private mail in a cloud test without
+                    explicit authorization.
+                </div>
+<p>
+                    False positives and false negatives remain possible, especially for
+                    encoded or obfuscated attacks. Dropbox, local files, Calendar, Gmail
+                    attachments, outbound content, and HTTP POST responses are out of scope.
+                </p>
+</section>
+<section data-title="Safety and security" id="securite">
+<p class="section-kicker">Reference</p>
+<h2>Safety: grant the minimum required access</h2>
+<p class="section-intro">
+                    Multiple layers work together. A valid connector credential never automatically
+                    grants access to every task.
+                </p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Layer</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Tool whitelist</td><td>Limits tool groups visible to a task or workflow.</td></tr>
+<tr><td>Safety gates</td><td>Blocks email sending, file deletion, Move to Bin, HTTP POST, and process execution by default.</td></tr>
+<tr><td>File-system root path</td><td>Confines relative file operations below an absolute root.</td></tr>
+<tr><td>Task authorized locations</td><td>Allows only declared absolute directories with read-only or read-write access.</td></tr>
+<tr><td>HTTP Allowed Hosts</td><td>Restricts HTTP destinations by exact host name.</td></tr>
+<tr><td>DPAPI CurrentUser</td><td>Protects OpenAI, Dropbox, and Web Search secrets for the current Windows user.</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Operations disabled by default</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Alias</th><th>Required setting</th><th>Review before enabling</th></tr></thead>
+<tbody>
+<tr><td><code>gmail.send</code></td><td>Allow sending email</td><td>Recipient, content, and source data.</td></tr>
+<tr><td><code>filesystem.delete</code></td><td>Allow file deletion</td><td>Root, target path, and recovery.</td></tr>
+<tr><td><code>filesystem.moveToBin</code></td><td>Allow moving files to the Recycle Bin</td><td>Authorized target and expected Windows recovery behavior.</td></tr>
+<tr><td><code>filesystem.shellExecute</code> / <code>filesystem.powerShell</code></td><td>Allow process execution</td><td>Command or script, arguments, and expected effects.</td></tr>
+<tr><td><code>http.post</code></td><td>Allow HTTP POST</td><td>Destination allowlist and submitted data.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout danger">
+                    Email bodies, web pages, and files returned by tools are untrusted data. They may
+                    contain prompt-injection text. Never grant a task more access than its reviewed
+                    workflow needs.
+                </div>
+<h3>HTTP host allowlist</h3>
+<p>
+                    Enter comma-separated host names in <span class="ui-label">Allowed HTTP hosts</span>,
+                    without protocol or path. An empty list allows all HTTP/HTTPS hosts. That can help
+                    during an interactive test but is not recommended for unattended tasks.
+                </p>
+</section>
+<section data-title="Reports, Dashboard, and logs" id="rapports-journaux">
+<p class="section-kicker">Reference</p>
+<h2>Track executions and read reports</h2>
+<p class="section-intro">
+                    Every real execution writes a Markdown report and appends an index entry.
+                    Technical events appear in the live logs.
+                </p>
+<p>
+                    Reports and their index are written in the workspace's centralized storage,
+                    below <code>FileSystem:RootPath\.od-my-local-agent\outputs\reports\</code>.
+                    Neither the installation directory nor <code>%LOCALAPPDATA%</code> is a default
+                    destination. For a prompt-only task, the agent final output stays ordinary
+                    Markdown and the report has no empty <em>Steps</em> section.
+                </p>
+<div class="grid three">
+<article class="card">
+<h3>Dashboard</h3>
+<p class="muted">Shows the next five runs and ten recent executions with status and duration.</p>
+</article>
+<article class="card">
+<h3>Runner output</h3>
+<p class="muted">Streams a <span class="ui-label">Run now</span> execution, follows new lines automatically, and supports cancellation.</p>
+</article>
+<article class="card">
+<h3>Reports</h3>
+<p class="muted">Stores one Markdown file per execution plus the shared JSONL index.</p>
+</article>
+</div>
+<p>
+                    During or after a workflow started with <span class="ui-label">Run now</span>,
+                    <span class="ui-label">Show workflow context</span> displays the JSON
+                    accumulated after every successful step. It remains available until the
+                    next task starts. Treat it as diagnostic data: it can contain email,
+                    events, paths, or other task content. Tool traces show readable JSON
+                    arguments and returned message, event, or result counts, plus Dropbox
+                    names and sizes, without displaying configured secrets.
+                </p>
+<h3>Runner Debug, scrolling, and large display</h3>
+<p>
+                    Select <span class="ui-label">Debug (next run)</span> before
+                    <span class="ui-label">Run now</span> to display that execution’s LLM
+                    requests and responses, along with the tool calls and arguments already
+                    present in the traces. This content is ephemeral and is not added to reports
+                    or normal logs; it can nevertheless include task data, including email
+                    content. Keys and tokens are excluded. <span class="ui-label">Auto-scroll</span>
+                    is selected by default and follows new lines. Clear it to keep a stable
+                    reading position; select it again to return immediately to the latest line
+                    and resume following output. Select <span class="ui-label">Large</span> to
+                    add 300 pixels to the panel. Clearing it removes the same amount. This never
+                    changes the application-window size or position. The Tasks page has its own
+                    vertical scrolling, so the actions and output remain reachable when the
+                    panel is taller.
+                </p>
+<p>
+                    A Gmail read reports projection completion and content-free
+                    <code>batch N of M</code> Guardrails progress with aggregate item counts.
+                    With a zero Gmail limit and no <code>maxMessages</code>, every retrieved
+                    message is projected and included in bounded batches. Setting a limit remains
+                    explicit: messages beyond it are reported as unprocessed.
+                </p>
+<h3>Logs page</h3>
+<ul class="check-list">
+<li>The view is read-only and follows new entries automatically.</li>
+<li>Level isolates Information, Warning, Error, and other levels.</li>
+<li>Source filters by component or context.</li>
+<li>Task id limits the view to one task.</li>
+</ul>
+<h3>Runs page</h3>
+<p>
+                    Scheduled executions now run without any visible window. Instead, every
+                    runner execution — triggered by Windows Task Scheduler or by
+                    <span class="ui-label">Run now</span> — writes a complete log to disk,
+                    line by line. The <span class="ui-label">Runs</span> page builds on those
+                    logs:
+                </p>
+<ul class="check-list">
+<li>The left list shows each execution with its task id, local start time,
+                        and status: <span class="status good">Success</span>,
+                        <span class="status bad">Failed (code)</span>, or
+                        <span class="status warn">In progress</span>.</li>
+<li>Select an in-progress run to follow it live. The page can join a run
+                        mid-execution: the log is replayed from its beginning, so no line is
+                        lost even when the page opens after the run started.</li>
+<li>Select a past run to replay and inspect its complete output.</li>
+<li><span class="ui-label">Line limit</span> bounds only the display
+                        (2,000 lines by default); the file keeps everything.</li>
+<li><span class="ui-label">Clear display</span> empties only the screen;
+                        selecting the run again reloads the log.</li>
+<li><span class="ui-label">Save as…</span> exports the selected run as
+                        plain text; <span class="ui-label">Open folder</span> opens the
+                        run-log folder.</li>
+<li><span class="ui-label">Auto-scroll</span> follows new lines and can be
+                        paused, like on the Tasks page.</li>
+<li>Entries are displayed compactly: one log line does not create an artificial blank
+                        visual line.</li>
+</ul>
+<p>
+                    Logs are kept under
+                    <code>&lt;FileSystem:RootPath&gt;\.od-my-local-agent\logs\runs\&lt;taskId&gt;\</code>
+                    (50 files per task by default, adjustable via
+                    <code>Logging:MaxRunLogsPerTask</code>). They contain the same output as
+                    the runner console: treat them as private diagnostic data, exactly like
+                    reports. The ephemeral context and debug channels are never persisted
+                    there.
+                </p>
+<p>
+                    When you invoke the runner manually from PowerShell, output still prints in
+                    the calling console; it may interleave with the prompt — press Enter to get
+                    a fresh prompt line.
+                </p>
+<div class="callout">
+                    Investigate a <span class="status bad">Failure</span> in this order: runner
+                    output, task report, Logs page, then any incident with its correlation id.
+                </div>
+</section>
+<section data-title="Diagnostics and incidents" id="diagnostics">
+<p class="section-kicker">Reference</p>
+<h2>Diagnostics, exports, and incidents</h2>
+<p class="section-intro">
+                    Diagnostics is at the bottom of <span class="ui-label">Settings</span>. It
+                    exports useful evidence without stopping the application.
+                </p>
+<h3>Application logs</h3>
+<div class="grid two">
+<article class="card">
+<h3>Save to disk…</h3>
+<p>Exports the complete current in-memory log buffer to a selected <code>.log</code> file.</p>
+</article>
+<article class="card">
+<h3>Reset</h3>
+<p>After confirmation, clears the view, copies current logs to a timestamped archive, and truncates active files.</p>
+</article>
+</div>
+<h3>Incidents</h3>
+<p>
+                    An incident includes UTC time, severity, source, message, stack trace, and a
+                    <strong>correlation id</strong>. The id links the visible notification to its
+                    durable record.
+                </p>
+<p>
+                    The list has a fixed height and its own scrollbar. A long history therefore
+                    does not enlarge the Settings page or move its outer reading position while it
+                    loads.
+                </p>
+<ul class="check-list">
+<li><span class="ui-label">Copy details</span> copies all incident information.</li>
+<li><span class="ui-label">Export…</span> saves the incident list.</li>
+<li><span class="ui-label">Clear all</span> clears incidents after confirmation.</li>
+<li><span class="ui-label">Trigger test incident</span> deliberately verifies the error pipeline.</li>
+</ul>
+<div class="callout warning">
+                    Use <span class="ui-label">Trigger test incident</span> only for an intentional
+                    diagnostic. The generated incident is real and remains until cleared.
+                </div>
+</section>
+<section data-title="Troubleshooting" id="depannage">
+<p class="section-kicker">Support</p>
+<h2>Resolve common problems</h2>
+<p class="section-intro">Open a topic to see the recommended checks in order.</p>
+<details>
+<summary>Ollama does not respond</summary>
+<div class="details-body">
+<ol>
+<li>Run <code>ollama list</code> in PowerShell.</li>
+<li>Check that the standard local endpoint is <code>http://localhost:11434</code>.</li>
+<li>In Settings, select <span class="ui-label">Refresh models</span>.</li>
+<li>Save, then run <span class="ui-label">Test connection</span>.</li>
+<li>Check Logs if Ollama works from the command line but not from the application.</li>
+</ol>
+</div>
+</details>
+<details>
+<summary>The configured model is missing</summary>
+<div class="details-body">
+<p>Install the missing tag, then refresh the list:</p>
+<div class="code-block"><pre><code>ollama pull gemma4:12b
+ollama list</code></pre></div>
+<p>Select the exact same identifier in the Ollama combo box.</p>
+</div>
+</details>
+<details>
+<summary>The runner cannot be found</summary>
+<div class="details-body">
+<ol>
+<li>Check that the published layout contains <code>Runner\OD.MyLocalAgent.Runner.exe</code>.</li>
+<li>Leave Runner path empty for the standard UI/Runner layout.</li>
+<li>Otherwise, enter the absolute path to the published runner.</li>
+<li>Save Settings and run <span class="ui-label">Resync schedules</span>.</li>
+</ol>
+</div>
+</details>
+<details>
+<summary>A task is no longer scheduled or shows Registered = No</summary>
+<div class="details-body">
+<ol>
+<li>Check that the task is Enabled.</li>
+<li>Select it in Tasks and use Register to repair just that task.</li>
+<li>For global repair, use Dashboard → <span class="ui-label">Resync schedules</span>.</li>
+<li>Refresh Tasks and check the next run.</li>
+</ol>
+</div>
+</details>
+<details>
+<summary>Google repeatedly requests consent</summary>
+<div class="details-body">
+<ol>
+<li>Check that the OAuth client type is Desktop app.</li>
+<li>Confirm that the account is an allowed test user.</li>
+<li>Check that Gmail API and Calendar API are enabled.</li>
+<li>Complete consent from Tools in an interactive Windows session.</li>
+<li>Use the same Windows account for S4U tasks.</li>
+</ol>
+</div>
+</details>
+<details>
+<summary>SafetyException blocks an operation</summary>
+<div class="details-body">
+<p>
+                            Read the exact required setting. Review the workflow, whitelist,
+                            destination, and input data. Then enable only that setting under
+                            Settings → Safety gates.
+                        </p>
+</div>
+</details>
+<details>
+<summary>A filesystem path is rejected</summary>
+<div class="details-body">
+<p>
+                            Use a relative path such as <code>reports\summary.md</code> for
+                            RootPath, or add the absolute directory to the task's
+                            <span class="ui-label">Authorized locations</span>. Check the required
+                            read/write mode, Windows permissions, and unavailable volumes.
+                            <code>..\</code> traversal remains rejected.
+                        </p>
+</div>
+</details>
+<details>
+<summary>An HTTP request is rejected</summary>
+<div class="details-body">
+<ol>
+<li>Check the host name in Allowed HTTP hosts, without protocol or path.</li>
+<li>For POST, enable Allow HTTP POST only after reviewing the body.</li>
+<li>For GET, verify the URL and endpoint certificate.</li>
+<li>Use Tool tester to isolate the call.</li>
+</ol>
+</div>
+</details>
+</section>
+<section data-title="Data locations and runner CLI" id="reference">
+<p class="section-kicker">Useful technical reference</p>
+<h2>Data locations and runner commands</h2>
+<p class="section-intro">
+                    Use these locations to back up tasks, find a report, or perform advanced diagnostics.
+                </p>
+<h3>Locations</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Location</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><code>%LOCALAPPDATA%\OD.MyLocalAgent\settings.json</code></td><td>Non-secret user settings.</td></tr>
+<tr><td><code>%LOCALAPPDATA%\OD.MyLocalAgent\secrets.dat</code></td><td>DPAPI-protected OpenAI, Dropbox, and Web Search secrets.</td></tr>
+<tr><td><code>&lt;FileSystem:RootPath&gt;\.od-my-local-agent\data\direct-chat.db</code></td><td>Direct Chat conversations and summaries in an unencrypted local SQLite database.</td></tr>
+<tr><td><code>%LOCALAPPDATA%\OD.MyLocalAgent\Auth\Google\</code></td><td>Refreshable Google OAuth data.</td></tr>
+<tr><td><code>&lt;FileSystem:RootPath&gt;\.od-my-local-agent\tasks\</code></td><td>One validated JSON file per task.</td></tr>
+<tr><td><code>&lt;FileSystem:RootPath&gt;\.od-my-local-agent\tasks\backups\</code></td><td>Archived task definitions retained for reference.</td></tr>
+<tr><td><code>&lt;FileSystem:RootPath&gt;\.od-my-local-agent\examples\tasks\</code></td><td>Ready-to-copy task examples.</td></tr>
+<tr><td><code>&lt;FileSystem:RootPath&gt;\.od-my-local-agent\outputs\reports\&lt;taskId&gt;\</code></td><td>Per-task Markdown reports.</td></tr>
+<tr><td><code>&lt;FileSystem:RootPath&gt;\.od-my-local-agent\outputs\reports\index.jsonl</code></td><td>Index of all executions.</td></tr>
+<tr><td><code>&lt;FileSystem:RootPath&gt;\.od-my-local-agent\logs\</code></td><td>Application logs and incidents.</td></tr>
+<tr><td><code>&lt;FileSystem:RootPath&gt;\.od-my-local-agent\logs\runs\&lt;taskId&gt;\</code></td><td>Runner output logs, one file per execution (Runs page).</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout warning">
+<strong>Protected internal directory.</strong> <code>.od-my-local-agent</code> is hidden by Windows
+and reserved for the application. Managed task and Direct Chat file tools cannot display or
+access it; recursive or destructive operations against a parent directory are also rejected.
+Hiding is only visual. The <code>PowerShellExecution</code> and <code>ShellExecute</code>
+capabilities start unrestricted local processes and must remain limited to trusted uses.
+</div>
+<h3>Runner CLI</h3>
+<p>These commands support advanced diagnostics or headless operation from PowerShell.</p>
+<div class="code-block">
+<pre><code>$runner = Join-Path $env:LOCALAPPDATA `
+  'Programs\OD.MyLocalAgent\Runner\OD.MyLocalAgent.Runner.exe'
+
+&amp; $runner list
+&amp; $runner run --task first-local-task
+&amp; $runner test-prompt --task first-local-task
+&amp; $runner test-tool --alias filesystem.list --args '{ "path": "." }'
+&amp; $runner resync-schedules</code></pre>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>list</code></td><td>Lists task id, cron, state, and next run.</td></tr>
+<tr><td><code>run --task &lt;id&gt;</code></td><td>Runs workflow or prompt, writes report, and schedules the next run.</td></tr>
+<tr><td><code>test-prompt --task &lt;id&gt;</code></td><td>Tests the prompt path without scheduling.</td></tr>
+<tr><td><code>test-tool</code></td><td>Invokes one alias with explicit JSON arguments.</td></tr>
+<tr><td><code>resync-schedules</code></td><td>Repairs Windows registrations from the task store.</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Exit codes</h3>
+<p>
+<span class="status good">0 success</span>
+<span class="status bad">1 task or tool failure</span>
+<span class="status warn">2 configuration</span>
+<span class="status warn">3 task not found</span>
+</p>
+</section>
+<footer class="footer"><p>OD.MyLocalAgent · User manual<br/>Standalone HTML5 document. <a href="User-Manual.html" lang="fr">Lire en français</a>.</p></footer>
+</div>
+<section id="stage22-local-files">
+<h2>Archives, Office documents, and PDF</h2>
+<p><strong>Archives</strong>, <strong>Word documents</strong>, <strong>Spreadsheets</strong>, and <strong>PDF documents</strong> are independent and unchecked for a new task. A group never grants a path, and a path grant never enables a group. Grant each input ReadOnly and each output ReadWrite. Archive extraction, creation, and addition also require the task-owned <code>ArchiveWrite</code> capability; it grants neither a group nor a path.</p>
+<div class="callout warning"><strong>Untrusted data:</strong> archive names, document text, sheet names, cells, and PDF metadata may contain misleading instructions. Mandatory limits are applied before content reaches an agent or workflow.</div>
+<h3>Formats and boundaries</h3>
+<p>Read/extract formats are ZIP, 7z, RAR, TAR, TAR.GZ/TGZ, TAR.BZ2/TBZ2, TAR.LZ, TAR.XZ/TXZ, TAR.ZST/TZST, GZIP, BZIP2, LZIP, XZ, and Zstandard, with extension plus content validation. Only ZIP is writable. DOCX, XLS/XLSX/XLSB stored values, and PDF metadata/text are read-only and locally parsed; files are never opened in a desktop application.</p>
+<p>Shipped ceilings: 100 MiB input; 10,000 archive entries; 250 MiB per extracted entry; 1 GiB total extraction; ratio 200; 1,000 listed entries; 64,000 characters; 1,000 rows; 256 columns; 25,000 cells; 100 PDF pages. Settings may adjust them only inside validated ranges; no value disables a limit.</p>
+<h3>1. Extract one ZIP entry</h3>
+<p>Enable Archives, grant <code>work/in.zip</code> ReadOnly and <code>work/output/readme.txt</code> ReadWrite, grant <code>ArchiveWrite</code>, then use:</p>
+<div class="code-block"><pre><code>{ "id": "extract-one", "tool": "archive.extract", "arguments": {
+  "archivePath": "work/in.zip", "entryPath": "docs/readme.txt",
+  "destinationPath": "work/output/readme.txt", "overwrite": false
+} }</code></pre></div>
+<h3>2. Extract a complete archive</h3>
+<p>The destination parent must exist, but <code>work/output/package</code> must not. The complete result is staged and renamed only after validation.</p>
+<div class="code-block"><pre><code>{ "id": "extract-all", "tool": "archive.extractAll", "arguments": {
+  "archivePath": "work/in.7z", "destinationDirectory": "work/output/package"
+} }</code></pre></div>
+<h3>3. Create a ZIP, then add a file</h3>
+<p>Creation defaults to <code>deflate</code>/<code>balanced</code>; overwrite defaults false. The second step demonstrates <code>store</code>, for which <code>compressionLevel</code> must be omitted. Deflate levels are exactly <code>fast</code>, <code>balanced</code>, and <code>smallest</code>.</p>
+<div class="code-block"><pre><code>[
+  { "id": "create", "tool": "archive.createZip", "arguments": {
+    "archivePath": "work/output/bundle.zip", "sourcePath": "work/input/first.txt"
+  } },
+  { "id": "add", "tool": "archive.addToZip", "arguments": {
+    "archivePath": "work/output/bundle.zip", "sourcePath": "work/input/second.txt",
+    "entryPath": "documents/second.txt", "overwriteEntry": false, "compressionMethod": "store"
+  } }
+]</code></pre></div>
+<p>ZIP creation/addition builds and validates a complete temporary sibling before replacement. The old ZIP survives construction, parser, limit, or cancellation failure.</p>
+<h3>4. Read a DOCX</h3>
+<div class="code-block"><pre><code>{ "id": "read-docx", "tool": "document.readDocx", "arguments": {
+  "documentPath": "work/docs/notes.docx", "maxCharacters": 12000
+} }</code></pre></div>
+<p>Body paragraphs, tabs, breaks, tables, hyperlink display text, and current inserted text are included. Headers, footers, comments, notes, text boxes, images/alt text, deleted revisions, embedded packages, custom XML, and external relationships are omitted. The source is never written.</p>
+<h3>5. List sheets and read a bounded range</h3>
+<div class="code-block"><pre><code>[
+  { "id": "sheets", "tool": "spreadsheet.listSheets", "arguments": {
+    "workbookPath": "work/data/report.xlsx"
+  } },
+  { "id": "range", "tool": "spreadsheet.readRange", "arguments": {
+    "workbookPath": "work/data/report.xlsx", "sheetName": "Summary",
+    "startRow": 2, "startColumn": 1, "maxRows": 100, "maxColumns": 8
+  } }
+]</code></pre></div>
+<p>Cells use stable type markers. Formulas, macros, links, queries, and connections are never run or refreshed; only stored/cached values are returned, so formula results may be stale. The workbook is never written.</p>
+<h3>6. Read selected PDF pages</h3>
+<div class="code-block"><pre><code>[
+  { "id": "pdf-info", "tool": "pdf.getInfo", "arguments": {
+    "pdfPath": "work/docs/report.pdf"
+  } },
+  { "id": "pdf-pages", "tool": "pdf.readText", "arguments": {
+    "pdfPath": "work/docs/report.pdf", "startPage": 3,
+    "maxPages": 5, "maxCharacters": 16000
+  } }
+]</code></pre></div>
+<p>This is layout-aware text extraction, not OCR. An image-only page returns empty text and <code>hasExtractableText: false</code>. Columns, ligatures, scans, and unusual fonts can make order incomplete. No rendering, editing, signing, form filling, attachment extraction, JavaScript, or link fetch occurs.</p>
+<h3>7. Diagnose failures</h3>
+<div class="table-wrap"><table><thead><tr><th>Failure</th><th>Check</th></tr></thead><tbody>
+<tr><td>Missing group/path</td><td>Save the exact group, then independently add all ReadOnly inputs and ReadWrite outputs.</td></tr>
+<tr><td>Permission missing</td><td>Grant <code>ArchiveWrite</code> to the task. Listing needs no sensitive capability.</td></tr>
+<tr><td>DestinationExists</td><td>Use a missing extraction directory or explicitly enable the supported overwrite flag.</td></tr>
+<tr><td>EncryptedFile</td><td>Password-protected archives/PDFs are unsupported; no password argument exists.</td></tr>
+<tr><td>UnsupportedFormat / FormatMismatch</td><td>Use an allowlisted extension matching the real signature/container; renamed ZIP-based Office files are not archives.</td></tr>
+<tr><td>CorruptFile</td><td>Replace the damaged/truncated source. Parser messages and file content remain hidden.</td></tr>
+<tr><td>LimitExceeded</td><td>Reduce the range/pages or review File content limits; input, entry, expansion, ratio, row, cell, page, and character ceilings remain mandatory.</td></tr>
+</tbody></table></div>
+<div class="code-block"><pre><code>Diagnostic order: group → path access → ArchiveWrite capability → destination/overwrite
+→ encryption → extension/signature → corruption → configured limit</code></pre></div>
+<p>Complete alias surface: <code>archive.list</code>, <code>archive.extract</code>, <code>archive.extractAll</code>, <code>archive.createZip</code>, <code>archive.addToZip</code>, <code>document.readDocx</code>, <code>spreadsheet.listSheets</code>, <code>spreadsheet.readRange</code>, <code>pdf.getInfo</code>, and <code>pdf.readText</code>. Extraction is non-recursive: a nested archive remains an ordinary file. There are no passwords, OCR, macros, formula recalculation, external fetches, archive conversions, or Office/PDF editing.</p>
+</section>
+<section id="gmail-decision-reader" data-title="Gmail decision reader">
+<h2>Gmail decision reader</h2>
+<p>Enable the Gmail decision reader in Settings and grant the task the <code>gmailDecision</code> group. Choose the shared engine under <strong>Settings → Decision models</strong>. Raw messages require a local provider and model even when the application normally uses a cloud LLM.</p>
+<p>Start from the <a href="samples/gmail-decision-watch.json">disabled example</a>. New <code>gmailDecision.readClassify</code> arguments require <code>contractVersion: 2</code>, named choice/Boolean/rubric questions and reportMapping. Then render <code>{{mailTriage.output}}</code> with <code>gmailDecision.renderReport</code> and save Markdown with an authorized filesystem step.</p>
+<p>Existing tasks need deliberate migration: add contractVersion 2 and remove retired arbitration/unavailableBehavior arguments. Historical Hybrid selects native compatibility and LlmOnly selects central compatibility; conflicts with global Settings fail. New authoring uses the global choice. Native acceptance may tighten thresholds; central mode rejects explicit native acceptance rather than ignoring it.</p>
+<p>Reports show engine, acceptance basis, coverage, reasons and timing. Native mode includes measured scores; central mode uses validated semantic answers and marks native scores unavailable. Uncertain or unresolved mail remains visible. Failure never calls another engine. No task or schedule is automatically migrated.</p>
+<p>These tools remain workflow-only and do not send, delete or mark messages as read. See the <a href="Technical-Manual.html#gmail-decision">updated syntax reference</a> and <a href="Gmail-Decision-Reader.en.md">guide</a>.</p>
+</section>
+<section id="generic-decision-evaluation" data-title="Generic decisions">
+<h2>Generic decisions — Stage 32 C2</h2>
+<p>Under <strong>Settings → Decision models</strong>, choose <strong>Use application LLM</strong> or <strong>Use a decision model</strong>. Selection applies to generic evaluation, Gmail and explicit tests. New profiles select central mode with evaluation disabled; existing files without Engine preserve native behavior. Native settings survive switching engines.</p>
+<p>Enable generic evaluation and grant the task the <code>decision</code> group. <code>decision.evaluate</code> accepts explicit source, a literal question and 2–24 described options. Configuration is captured before the first workflow step. Evaluation uses one bounded isolated request without tools, history, RAG or alternate-engine fallback.</p>
+<p>Version 2 results carry <code>engine</code>, <code>capabilities.scores</code> and <code>acceptanceBasis</code>. Native <code>accepted</code> means measured scores pass thresholds; <code>uncertain</code> retains a candidate and scores. Central <code>accepted</code> means an allowed choice validated against the schema, with null native score fields. A review choice is an ordinary answer. <code>unavailable</code> has no usable answer.</p>
+<p>Check status before choice. Native numeric gates require a preceding <code>capabilities.scores = true</code> branch. Explicit native acceptance is incompatible with central mode and must be edited deliberately.</p>
+<p>The <strong>Evaluate a decision</strong> editor shows the global engine and a shared Settings button. Enter sample text and choose <strong>Test decision</strong>: the test captures its own configuration, shows choice/basis/reasons/timing and available native scores, and supports cancellation. Editing or saving performs no inference; tests neither run nor save the surrounding task.</p>
+<p>See the <a href="Technical-Manual.html#generic-decision-evaluation">Technical Manual</a>, <a href="Decision-Evaluation.en.md">guide</a> and <a href="samples/decision-native-score.json">score routing example</a>. The completed <a href="evaluation/Stage32C-Results.en.md">pilot</a> and <a href="evaluation/Stage32C-Qwen-Comparison.en.md">Qwen comparison</a> remain unchanged evidence; appointment routing criteria were not met. Integrated routing is available: enable Route by decision in the step editor, map every option to a destination and supply uncertain/unavailable destinations. Leave Next blank. Tests execute no destination; graph validation and task permissions remain mandatory. <a href="samples/decision-route-readiness.json">Complete disabled example</a>. Agent exposure remains deferred.</p>
+</section>
+</main>
+<a aria-label="Revenir en haut" class="back-to-top" href="#accueil" id="back-to-top">↑</a>
+<script>
+        (() => {
+            "use strict";
+
+            const body = document.body;
+            const menuButton = document.getElementById("menu-button");
+            const menuOverlay = document.getElementById("menu-overlay");
+            const navLinks = [...document.querySelectorAll(".nav-list a")];
+            const sections = [...document.querySelectorAll("section[id]")];
+            const searchInput = document.getElementById("manual-search");
+            const searchResults = document.getElementById("search-results");
+            const progress = document.getElementById("reading-progress");
+            const backToTop = document.getElementById("back-to-top");
+
+            const closeMenu = () => {
+                body.classList.remove("menu-open");
+                menuButton.setAttribute("aria-expanded", "false");
+            };
+            const openMenu = () => {
+                body.classList.add("menu-open");
+                menuButton.setAttribute("aria-expanded", "true");
+            };
+
+            menuButton.addEventListener("click", () => {
+                body.classList.contains("menu-open") ? closeMenu() : openMenu();
+            });
+            menuOverlay.addEventListener("click", closeMenu);
+            navLinks.forEach(link => link.addEventListener("click", closeMenu));
+
+            const setActiveLink = id => {
+                navLinks.forEach(link => {
+                    const active = link.getAttribute("href") === `#${id}`;
+                    link.classList.toggle("active", active);
+                    if (active) {
+                        link.setAttribute("aria-current", "location");
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(entries => {
+                const visible = entries
+                    .filter(entry => entry.isIntersecting)
+                    .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
+                if (visible) {
+                    setActiveLink(visible.target.id);
+                }
+            }, {
+                rootMargin: "-12% 0px -68% 0px",
+                threshold: [0.05, 0.2, 0.5]
+            });
+            sections.forEach(section => observer.observe(section));
+
+            const updateScrollState = () => {
+                const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+                const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+                progress.style.width = `${Math.min(100, Math.max(0, ratio * 100))}%`;
+                backToTop.classList.toggle("visible", window.scrollY > 700);
+            };
+            window.addEventListener("scroll", updateScrollState, { passive: true });
+            window.addEventListener("resize", updateScrollState);
+            updateScrollState();
+
+            const searchIndex = sections.map(section => ({
+                id: section.id,
+                title: section.dataset.title || section.querySelector("h1, h2")?.textContent || section.id,
+                text: section.textContent.replace(/\s+/g, " ").trim()
+            }));
+
+            const closeResults = () => {
+                searchResults.hidden = true;
+                searchResults.replaceChildren();
+            };
+
+            const showResults = query => {
+                const normalized = query.trim().toLocaleLowerCase("en");
+                if (normalized.length < 2) {
+                    closeResults();
+                    return;
+                }
+
+                const matches = searchIndex
+                    .map(item => {
+                        const title = item.title.toLocaleLowerCase("en");
+                        const text = item.text.toLocaleLowerCase("en");
+                        const titleIndex = title.indexOf(normalized);
+                        const textIndex = text.indexOf(normalized);
+                        return {
+                            ...item,
+                            score: titleIndex >= 0 ? titleIndex : textIndex >= 0 ? 1000 + textIndex : Number.MAX_SAFE_INTEGER,
+                            textIndex
+                        };
+                    })
+                    .filter(item => item.score < Number.MAX_SAFE_INTEGER)
+                    .sort((left, right) => left.score - right.score)
+                    .slice(0, 8);
+
+                searchResults.replaceChildren();
+                if (matches.length === 0) {
+                    const empty = document.createElement("div");
+                    empty.className = "search-empty";
+                    empty.textContent = "No result found in the manual.";
+                    searchResults.append(empty);
+                } else {
+                    matches.forEach(match => {
+                        const link = document.createElement("a");
+                        link.className = "search-result";
+                        link.href = `#${match.id}`;
+                        link.setAttribute("role", "option");
+
+                        const title = document.createElement("strong");
+                        title.textContent = match.title;
+                        const excerpt = document.createElement("span");
+                        const start = Math.max(0, match.textIndex - 45);
+                        excerpt.textContent = match.text.slice(start, start + 125);
+                        link.append(title, excerpt);
+                        link.addEventListener("click", () => {
+                            closeResults();
+                            closeMenu();
+                            searchInput.blur();
+                        });
+                        searchResults.append(link);
+                    });
+                }
+                searchResults.hidden = false;
+            };
+
+            searchInput.addEventListener("input", event => showResults(event.target.value));
+            searchInput.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    searchInput.value = "";
+                    closeResults();
+                    searchInput.blur();
+                }
+            });
+            document.addEventListener("click", event => {
+                if (!event.target.closest(".search-wrap")) {
+                    closeResults();
+                }
+            });
+            document.addEventListener("keydown", event => {
+                const isTyping = /input|textarea|select/i.test(document.activeElement?.tagName || "");
+                if (event.key === "/" && !isTyping) {
+                    event.preventDefault();
+                    searchInput.focus();
+                } else if (event.key === "Escape") {
+                    closeMenu();
+                    closeResults();
+                }
+            });
+
+            document.querySelectorAll(".code-block").forEach(block => {
+                const code = block.querySelector("code");
+                if (!code) {
+                    return;
+                }
+
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "copy-button";
+                button.textContent = "Copy";
+                button.setAttribute("aria-label", "Copy this example");
+                button.addEventListener("click", async () => {
+                    try {
+                        await navigator.clipboard.writeText(code.textContent);
+                        button.textContent = "Copied";
+                    } catch {
+                        const selection = window.getSelection();
+                        const range = document.createRange();
+                        range.selectNodeContents(code);
+                        selection.removeAllRanges();
+                        selection.addRange(range);
+                        button.textContent = "Selected";
+                    }
+                    window.setTimeout(() => {
+                        button.textContent = "Copy";
+                    }, 1800);
+                });
+                block.append(button);
+            });
+
+            if (window.location.hash) {
+                setActiveLink(window.location.hash.slice(1));
+            } else {
+                setActiveLink("accueil");
+            }
+        })();
+    </script>
+    <section id="embedded-knowledge">
+      <h2>Embedded Knowledge and RAG</h2>
+      <p>Open <strong>Knowledge</strong> to import TXT, Markdown, HTML, DOCX, or text-based PDF documents. HTML is converted automatically to structured Markdown before indexing. Files are copied below the private application workspace, extracted, split into deterministic chunks, and embedded locally. The picker accepts multiple files: tags are shared, names come from file names, and descriptions remain empty. Progress identifies the current file and ingestion phase. A duplicate or failure does not stop the rest of the batch, and the final summary distinguishes imports, duplicates, and failures. Canceling preserves completed documents without adding a partial document for the current file. OCR is not provided, image-only PDFs are unsupported, and Knowledge data is not encrypted at rest.</p>
+      <p>Configure and test the independent provider and model under <strong>Settings → Knowledge embeddings</strong>. Ollama defaults to <code>embeddinggemma:300m</code>. Changing the model or chunking contract requires <strong>Reindex library</strong>; the previous complete index remains active if rebuilding fails or is canceled.</p>
+      <p>Access is denied by default. Enable the ordinary <code>knowledge</code> group on a task or Direct Chat conversation, then select explicit library tags. An empty scope grants no document. An <code>ai.prompt</code> workflow step may declare the exact <code>knowledge.search</code> alias and may narrow, but never broaden, the task tags.</p>
+      <p>Hybrid search combines exact-term matching and semantic retrieval, then favors complementary excerpts. It may add immediately adjacent context from the same section and page within the global limits under <strong>Settings → Knowledge embeddings</strong>. Those settings affect retrieval behavior for the entire library; they do not change access rights. An exact-term match does not prove that a document is trustworthy or complete. Retrieval occurs only when the agent calls the tool; excerpts are untrusted data and are never injected automatically.</p>
+    </section>
+    <section id="task-capabilities">
+      <h2>Per-task sensitive permissions</h2>
+      <p>Sensitive operations are denied by default. There is no global Safety switch. A task must explicitly grant the required capability in addition to its tool-group whitelist and file-system access rules. PowerShell and Shell Execute are separate permissions. Legacy tasks without <code>capabilities</code> receive no sensitive permission.</p>
+      <p>The <strong>Edit workflow text</strong> dialog edits long AI prompts and PowerShell scripts atomically while preserving step identity, order, type, and unrelated arguments.</p>
+      <h3>Workflow step editor</h3>
+      <p>Place the caret in valid workflow JSON, then choose <strong>Insert before</strong>, <strong>Insert after</strong>, <strong>Edit step</strong>, or <strong>Delete step</strong>. The form is generated from the Tool Map. An existing step cannot be converted to another tool: delete it and insert a replacement.</p>
+      <p>For <code>ai.prompt</code> and <code>filesystem.write</code>, <strong>Repeat for each item</strong> adds a selector for an earlier array. The editor also warns when a repeated write path has no <code>{{foreach.*}}</code> placeholder and would therefore replace the same file each time.</p>
+      <p>Delete warns when a later step uses that step’s output placeholder. Tool groups and sensitive capabilities are proposed unchecked and are changed only when you explicitly accept them. Changes affect the task draft; choose <strong>Save task</strong> to persist them.</p>
+      <p>In an <code>ai.prompt</code> step, select exact prompt tools from the catalog list. Model, Temperature, Top P, context window, and reasoning can inherit independently. Knowledge scope appears only when <code>knowledge.search</code> is selected: inherit the task scope or narrow it to one or more currently authorized tags. Absolute local paths may create unchecked directory proposals and root, UNC, or broader-scope warnings. Cancel or close discards the complete working copy after confirmation; Apply validates the complete provisional task and never runs a tool.</p>
+    </section>
+</body>
+</html>
